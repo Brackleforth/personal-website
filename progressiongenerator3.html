@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scale Grid</title>
+<meta name="description" content="Browse nearly 400 scales and modes from around the world on a piano roll, hear them, and generate melodies, chords and drum patterns in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scale Grid">
+<meta property="og:description" content="Browse nearly 400 scales and modes from around the world on a piano roll, hear them, and generate melodies, chords and drum patterns in your browser.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f6f8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6f8f'/%3E%3Cg fill='%23fafbfc'%3E%3Crect x='5' y='6' width='9' height='5' rx='1'/%3E%3Crect x='10' y='13.5' width='9' height='5' rx='1'/%3E%3Crect x='16' y='21' width='11' height='5' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(progressiongenerator3/fonts/InstrumentSans-Regular.woff2?v=141) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(progressiongenerator3/fonts/InstrumentSans-SemiBold.woff2?v=141) format("woff2")}
+:root{--bg:#eef1f4;--panel:#fafbfc;--ink:#1c2630;--mute:#5d6b78;--line:#c4ccd4;--white:#f8fafb;--black:#dde2e8;--tonic:#f0b64a;--accent:#2f6f8f;--blue:#3b6fd0;--pass:#a2631f;--err:#b3261e;--good:#1b7f3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2229;--panel:#242d36;--ink:#e6ebf0;--mute:#9aa8b5;--line:#3b4753;--white:#2b353f;--black:#222a32;--tonic:#b98419;--accent:#6fb4d4;--blue:#86a8ee;--pass:#e0a45f;--err:#ff8a80;--good:#7ad39a}}
+:root[data-theme="dark"]{--bg:#1b2229;--panel:#242d36;--ink:#e6ebf0;--mute:#9aa8b5;--line:#3b4753;--white:#2b353f;--black:#222a32;--tonic:#b98419;--accent:#6fb4d4;--blue:#86a8ee;--pass:#e0a45f;--err:#ff8a80;--good:#7ad39a}
+*{box-sizing:border-box}
+:root{--wc:#fff;--wh:#c9d1d9;--scale:#9bd9b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wc:#3a4652;--wh:#6b7a88;--scale:#264a38}}
+:root[data-theme="dark"]{--wc:#3a4652;--wh:#6b7a88;--scale:#264a38}
+.maj{--hue:#3f9d5d}.min{--hue:#3f7fd0}.aug{--hue:#e08a2c}.dim{--hue:#8a5cc4}.oth{--hue:var(--wh)}.dom{--hue:#c0392b}.pre{--hue:#7d3c98}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--hue);vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+output{padding:6px 0;color:var(--ink)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "Instrument Sans",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:0 0 4px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 10px;font-weight:600}
+p.sub{margin:0 0 18px;color:var(--mute)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+label,.lab{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:90px}
+input[type=text]{width:90px}
+input.bad{border-color:var(--err)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;color:var(--ink);background:var(--bg);border:0;border-right:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#err{color:var(--err);font-size:13px;min-height:18px;margin-top:6px}
+.notes{display:grid;gap:6px;margin-bottom:14px;font-size:13px}.notes b{display:inline-block;min-width:136px;font-weight:600;color:var(--mute)}
+.chip{display:inline-block;min-width:24px;text-align:center;padding:1px 6px;border-radius:10px;border:1px solid var(--line);margin-right:3px}
+.chip.link{font:inherit;color:var(--ink);background:transparent;cursor:pointer;margin-bottom:3px}.chip.link:hover,.chip.link:focus-visible{border-color:var(--accent);outline:none}
+#tuneask{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px}#tuneask[hidden]{display:none}
+#tuneask .box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);max-width:440px;width:100%;padding:18px 18px 14px}
+#tuneask h3{margin:0 0 6px;font-size:16px}#tuneask p{margin:0 0 8px;font-size:14px;line-height:1.45}#tuneask small{display:block;color:var(--mute);font-size:12px;line-height:1.4;margin-bottom:10px}
+#tuneask .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}#tuneask button{font:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}#tuneask button.pri{border-color:var(--accent);font-weight:600}#tuneask label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.sugg{margin-top:6px;line-height:1.6}.sugg button{font:inherit;font-size:13px;margin-left:6px;padding:1px 10px;border:1px solid var(--accent);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.sugg button:disabled{opacity:.6;cursor:default;border-color:var(--line)}.sugg small{display:block;color:var(--mute);font-size:12px}.same{margin-top:4px;line-height:1.9}.same>b{margin-right:6px}
+.sdsearch{padding:2px 2px 6px;box-sizing:border-box}.sdsearch input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}.sdsearch input:focus-visible{border-color:var(--accent);outline:none}
+.sditems .sdsub{position:sticky;top:0;z-index:1;background:var(--panel);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding:8px 10px 3px;pointer-events:none}.sditems .sdsub:first-child{padding-top:3px}
+.sditems .scat{margin-left:10px;font-size:11px;color:var(--mute)}.sdmenu.srch .sdcats,.sdmenu.srch .sdsubs{display:none}.sdmenu.srch .sditems{border-left:0;margin-left:0;padding-left:0}.sditems .none{padding:8px 10px;color:var(--mute);font-size:13px}
+.chip.blue{color:var(--blue);border-color:var(--blue)}.chip.pass{color:var(--pass);border-color:var(--pass);border-style:dashed}
+.chords{display:flex;flex-wrap:wrap;gap:10px}
+.pair{display:flex;gap:6px}
+.chord{flex:0 0 112px;text-align:center;border:1px solid var(--hue);border-radius:8px;padding:10px 6px;background:color-mix(in srgb,var(--hue) 20%,var(--panel))}
+.chord.oth{background:var(--wc)}
+.chord .hd{font-size:13px;color:var(--mute);margin-bottom:8px}
+.chord .hd b{color:var(--ink);font-size:15px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:8px}
+.ball{display:grid;place-items:center;border-radius:50%;font-weight:600;color:#fff;background:var(--hue)}
+.oth .ball{color:var(--ink)}
+.ball.root{background:var(--ink);color:var(--bg)}
+.ball.sev{background:color-mix(in srgb,var(--hue) 22%,var(--panel));color:var(--ink);border:2px solid var(--hue)}
+.nm{font-size:12px;line-height:1.3}.nm span{display:block;color:var(--mute)}
+.gridwrap{max-height:min(720px,75vh);border:1px solid var(--line);border-radius:6px;overflow:auto;background:var(--bg)}
+.sizer{display:flex;width:max-content}.sizer canvas{flex:none;width:auto;height:auto}#gcv{position:sticky;left:0;z-index:2}
+.polescroll{overflow:hidden;margin-left:40px}
+canvas{display:block;width:100%;height:100%}
+.polebar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:12px 0 0}
+.pole{position:relative;height:62px;margin:6px 0 4px}
+.pole .rail{position:absolute;left:8px;right:0;top:44px;height:4px;border-radius:2px;background:var(--line)}
+.pole select{position:absolute;top:2px;height:28px;min-width:0;padding:0;margin:0;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;font:600 13px "Instrument Sans",system-ui,sans-serif;color:var(--ink);border:1px solid var(--hue);border-radius:6px;background:color-mix(in srgb,var(--hue) 25%,var(--panel))}
+.pole .ring{position:absolute;top:34px;width:20px;height:24px;margin-left:-10px;padding:0;border:3px solid var(--accent);border-radius:8px;background:var(--panel);cursor:ew-resize;touch-action:none}
+.pole .cap{position:absolute;top:34px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--mute)}
+canvas{cursor:crosshair;touch-action:pan-y;user-select:none}
+.transport{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.transport label{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.transport input[type=text]{width:70px}
+.playbtn{font:600 15px "Instrument Sans",system-ui,sans-serif;min-width:96px;padding:8px 16px;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer}
+.transport .hint{font-size:13px;color:var(--mute)}
+.xbtn{margin-left:auto;font:600 15px "Instrument Sans",system-ui,sans-serif;padding:8px 16px;border:2px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);cursor:pointer}
+.xmsg{font-size:13px;color:var(--mute);margin-top:6px}
+.xmsg:empty{display:none}
+.chord .dir{font-size:11px;color:var(--mute);margin-top:2px}
+.chord.alt{border-style:dashed}
+.randbox{position:relative;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.randbox h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.randbox .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;margin-bottom:12px}
+.randbox label.chk{flex-direction:row;align-items:center;gap:7px;color:var(--ink)}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 22px}
+.gauge{display:grid;grid-template-columns:1fr auto;gap:2px 8px;color:var(--ink)}
+.gauge input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.gauge output{padding:0;color:var(--mute);font-variant-numeric:tabular-nums}
+.gauge.off,.randbox .off{opacity:.45}
+.randbox .rmsg.warn{color:#8a5a00;font-weight:600}
+.randbox .hint,.randbox .rmsg{font-size:13px;color:var(--mute);margin:8px 0 0;min-height:18px}
+.gobtns{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gobtns button:not(.playbtn){font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.gobtns button:disabled{opacity:.4;cursor:not-allowed}
+.bankbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px}
+.vcard{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);display:flex;flex-direction:column;gap:5px}.vcard.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.vcard canvas{width:100%;height:56px;border-radius:4px;background:var(--black)}.vcard .vn{font-weight:700;font-size:14px}.vcard .vs{font-size:12px;color:var(--mute)}.vcard .vb{display:flex;gap:5px;flex-wrap:wrap}
+.vcard .vb button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.vcard .vb button:hover{border-color:var(--accent)}.vcard .vb .fav{color:#b8860b;font-weight:700}
+.rangebox{max-width:560px}.rrow{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.rlab{min-width:84px;font-size:13px;color:var(--mute)}.rname{min-width:44px;text-align:center;font-weight:700}.rangehelp{font-size:12px;color:var(--mute);margin:4px 0}
+.tweak{display:flex;align-items:center;gap:6px}
+.tweak output{min-width:40px;text-align:center;font-weight:600;padding:0}
+.polewrap{position:relative}
+.hov{position:absolute;left:0;top:2px;width:44px;height:28px;display:grid;place-items:center;font:400 12px "Instrument Sans",system-ui,sans-serif;color:var(--mute);opacity:.55;pointer-events:none}
+.hov.on{opacity:1}
+.controls label.chk{flex-direction:row;align-items:center;gap:7px;color:var(--ink);padding-bottom:6px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px 22px}
+.topbar h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+details.scaleinfo summary{font-size:17px;font-weight:600;cursor:pointer;margin-bottom:12px}
+details.scaleinfo:not([open]) summary{margin-bottom:0}
+.notes .srcinfo{display:flex;gap:8px;align-items:flex-start;color:var(--mute);font-size:12.5px;line-height:1.5;max-width:900px}.notes .srcinfo b{flex:0 0 136px;min-width:0}.notes .srcinfo>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+details.scaleinfo .srcmore>summary{font-size:inherit;font-weight:400;cursor:pointer;color:var(--ink);margin-bottom:0}details.scaleinfo .srcmore[open]>summary{margin-bottom:4px}
+.aboutinfo p{margin:0 0 10px;max-width:760px;font-size:13.5px;line-height:1.55}.aboutinfo ul{margin:0 0 10px;padding-left:20px;max-width:760px;font-size:13px;line-height:1.55}.aboutinfo a{color:var(--accent)}
+.cgroups{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-start}
+.cgroup{border-left:3px solid var(--line);padding-left:12px}
+.cgt{font-size:12px;color:var(--mute);margin-bottom:6px}
+.help{position:relative;display:inline-flex;align-items:center}
+.help .q{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font-size:13px;color:var(--mute);cursor:help}
+.help .tip{display:none;position:absolute;left:0;top:30px;width:270px;padding:8px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:40}
+.help:hover .tip,.help:focus .tip,.help:focus-within .tip{display:block}
+.gridhelp{font-size:13px;color:var(--mute);margin:8px 0 0}
+/* colorblind mode: hues kept (green, blue, orange, purple) but spread in lightness so they stay apart for red-green and blue-yellow vision, plus a shape cue */
+.cb .maj{--hue:#5c883f}.cb .min{--hue:#0598f2}.cb .aug{--hue:#d89304}.cb .dim{--hue:#7c4392}.cb .dom{--hue:#d55e00}.cb .pre{--hue:#cc79a7}
+.cb .aug .ball:not(.root):not(.sev),.cb .min .ball:not(.root):not(.sev){color:#10202c}
+.cb .lg i{border:0;border-radius:0}
+.cb .lg.maj i,.cb .lg.oth i{border-radius:50%}
+.cb .lg.oth i{border:1px solid var(--line)}
+.cb .lg.min i{border-radius:2px}
+.cb .lg.aug i{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.cb .lg.dim i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.cb .chord{position:relative}
+.cb .chord::after{content:"";position:absolute;top:7px;right:7px;width:11px;height:11px;background:var(--hue)}
+.cb .chord.maj::after{border-radius:50%}
+.cb .chord.min::after{border-radius:2px}
+.cb .chord.aug::after{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.cb .chord.dim::after{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.cb .chord.oth::after{display:none}
+
+.gamsec h2{margin:0;font-size:17px;display:inline}.gamsec summary{cursor:pointer;padding:2px 0;margin-bottom:6px}.gamsec details:not([open]) summary{margin-bottom:0}.bluenote{font-size:12px;color:var(--mute);margin-left:6px}.gam small{font-weight:400;color:var(--good);font-size:11px;margin-left:4px}.gamsec .sub{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.gamtop{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
+.gamlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gam{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.gam b{font-size:14px}.gam p{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute)}
+.gam canvas{grid-column:1/-1;width:100%;height:46px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.gam .bt{display:flex;gap:6px}.gam button,.gamtop button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.gam button:hover,.gamtop button:hover{border-color:var(--accent)}
+.ornmenu{position:fixed;z-index:60;min-width:210px;max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.ornmenu[hidden]{display:none}.ornmenu h3{margin:2px 6px 4px;font-size:13px}.ornmenu h4{margin:8px 6px 2px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.ornmenu button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;color:var(--ink);background:transparent;border:0;border-radius:5px;padding:5px 8px;cursor:pointer}
+.ornmenu button:hover,.ornmenu button:focus-visible{background:var(--bg);outline:1px solid var(--accent)}.ornmenu button.cur{font-weight:700}.ornmenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.sdd{position:relative}
+.sdd>button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:150px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;text-align:left}
+.sdd>button:hover,.sdd>button:focus-visible{border-color:var(--accent)}.sdd>button i{font-style:normal;color:var(--mute)}
+.sdmenu{position:absolute;left:0;top:calc(100% + 4px);z-index:40;display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:4px}
+.sdmenu{max-width:calc(100vw - 16px);overflow-x:auto}.sdcols{display:flex;align-items:stretch;width:min(680px,calc(100vw - 24px));height:min(70vh,520px)}.sdmenu[hidden],.sdsubs[hidden]{display:none}.sdcats,.sdsubs,.sditems{display:flex;flex-direction:column;min-width:0;height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}.sdcats.ovf,.sditems.ovf{overscroll-behavior:contain}.sdcats>*,.sdsubs>*,.sditems>*{flex:none}.sdcats{flex:0 0 220px}.sdsubs{flex:0 0 170px}.sditems{flex:1 1 auto}.sdcats button,.sdsubs button,.sditems button{white-space:normal;text-align:left}@media (max-width:560px){.sdcats{flex-basis:36%}.sdsubs{flex-basis:30%}}
+.sdsubs,.sditems{border-left:1px solid var(--line);margin-left:4px;padding-left:4px}
+.sdmenu button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:0;border-radius:5px;padding:6px 10px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;gap:14px;white-space:nowrap}
+.sdmenu button:hover,.sdmenu button:focus-visible{background:var(--bg);outline:1px solid var(--accent)}
+.sdcats .sdh{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding:9px 12px 3px;pointer-events:none}.sdcats .sdh:first-child{padding-top:3px}.sdcats button.act,.sdsubs button.act{background:var(--bg);font-weight:600}.sdcats button span,.sdsubs button span{color:var(--mute)}
+.sditems button[aria-checked="true"]{font-weight:700}.sditems button[aria-checked="true"]::after{content:"\2713";color:var(--accent)}
+#onechl+.xbtn{margin-left:0}.ornmenu button .warn,.ornmenu button .good{float:right;margin-left:14px;font-size:11px;color:var(--pass)}.ornmenu button .good{color:var(--good)}
+.setupdet{margin:6px 0 0;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg)}
+.setupdet>summary{cursor:pointer;font-weight:600;font-size:15px}.sumline{font-weight:400;color:var(--mute);font-size:13px;margin-left:8px}
+.setupdet .cgroups{margin-top:10px}.setupdet .rangebox{max-width:none;flex:1 1 420px}.rangeout{font-size:12px;color:var(--mute)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel,var(--bg))}
+.toolbar .tgrp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.toolbar .tgrp label{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}.toolbar input[type=text]{width:64px}
+.toolbar .tright{margin-left:auto}.toolbar .xbtn,.genhead .xbtn{margin-left:0}
+.toolbar .tbtn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}.toolbar .tbtn:disabled{opacity:.4;cursor:not-allowed}
+.toolbar .topts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mute)}.toolbar .topts label{flex-direction:row;align-items:center;gap:6px}
+.gridhelp details.more{display:inline}.gridhelp details.more summary{display:inline;cursor:pointer;color:var(--accent)}
+.genhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.genhead h3{margin:0 8px 0 0}.genhead .gspacer{flex:1}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:10px}
+.gcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel);display:flex;flex-direction:column;gap:10px;align-content:start}
+.gcard[hidden]{display:none}.gcard h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.gcard{position:relative}.gcard h4{padding-right:34px;min-height:20px}
+.lockbtn{position:absolute;top:7px;right:7px;width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);cursor:pointer}.lockbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lockbtn[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.gcard[data-locked="1"]{border-color:var(--accent)}
+#raoptd{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px}#raoptd[hidden]{display:none}
+#raoptd .box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);max-width:560px;width:100%;max-height:90vh;display:flex;flex-direction:column;gap:10px;padding:16px 18px 14px}
+#raoptd h3{margin:0;font-size:16px}#raoptd fieldset{border:1px solid var(--line);border-radius:8px;margin:0;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}#raoptd legend{font-size:12px;color:var(--mute);padding:0 4px}
+#raoptd label{font-size:14px;display:flex;flex-direction:row;gap:6px;align-items:center;text-align:left;margin:0}#raoptd summary{display:flex;align-items:center}#raoptd .rahead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}#raoptd .rahead input[type=search]{flex:1;min-width:140px;font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#raoptd button{font:inherit;font-size:13px;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}#raoptd button.pri{border-color:var(--accent);font-weight:600}
+#ratree{overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:120px;flex:1}#ratree details{margin:2px 0}#ratree summary{cursor:pointer;padding:3px 0}#ratree details details{margin-left:16px}#ratree .rah{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding:8px 0 2px}#ratree .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;padding:2px 0 6px 22px}#ratree .n{font-size:12px;color:var(--mute);margin-left:6px}#ratree label[hidden]{display:none}
+.gcard .gauges{grid-template-columns:1fr}.gcard .row{margin-bottom:0}
+@media(max-width:640px){.toolbar{position:static}.toolbar .tright{margin-left:0}}
+.bankbar{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0}.bankbar .bgrp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.bankbar .bgt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.bankbar label{flex-direction:row;align-items:center;gap:6px}.bankbar .xbtn{margin-left:0}
+.bankbar .tbtn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}.bankbar .tbtn:disabled{opacity:.4}
+@media(min-width:900px){.bankbar .bright{margin-left:auto}}
+.genbtns{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:10px 0 4px}.rarow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}.genbtns .xbtn{margin-left:0}
+#banksec>details>summary{display:flex;align-items:center;gap:8px;cursor:pointer}#banksec>details>summary h2{margin:0;display:inline}#banksec>details>summary::marker{content:""}#banksec>details>summary::-webkit-details-marker{display:none}#banksec>details>summary::before{content:"\25B8";font-size:18px;color:var(--mute)}#banksec>details[open]>summary::before{content:"\25BE"}
+.seg[hidden]{display:none}.gcard .lab select{width:100%}
+.drumbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:10px 0 6px}.drumbar b{font-size:14px}
+.drumbar label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}.drumbar .dg input{width:130px;accent-color:var(--accent)}.drumbar .dg output{color:var(--mute);min-width:36px;font-variant-numeric:tabular-nums}
+.drumbar .tbtn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+.drumwrap{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);scrollbar-gutter:stable}.gridwrap{scrollbar-gutter:stable}
+#dgcv{position:sticky;left:0;z-index:2;cursor:pointer}#dcv{cursor:crosshair;touch-action:none}
+.sditems .rgm{margin-left:8px;font-size:10px;color:var(--mute);border:1px solid currentColor;border-radius:8px;padding:0 5px;opacity:.8}
+.detunelab{display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:baseline;align-content:start;margin-top:-5px}.detunelab input{grid-column:1/-1;width:120px;margin:8px 0 0;accent-color:var(--accent)}.detunelab output{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.tunegrp{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}.tunelab select{width:200px}.tunelab{display:flex;flex-direction:column}.tuneedit{align-self:flex-end;padding:7px 10px!important;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+.tunepanel{position:absolute;right:16px;top:100%;z-index:45;width:min(560px,calc(100vw - 32px));padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel,var(--bg));box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.tunepanel[hidden]{display:none}.tunepanel p{margin:0 0 8px;font-size:13px;color:var(--mute)}.tunepanel .tmsg{margin:8px 0 0;min-height:16px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}.tgrid label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}.tgrid input{width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}.tgrid input.bad{border-color:#c0392b}
+.trow{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}.tunepanel .tbtn{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+@media(max-width:600px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.toriinfo{font-size:12.5px;line-height:1.45}.toriinfo p{margin:.35em 0}.toriinfo .tl{font-weight:600}.toriinfo .ts{color:var(--mute);font-size:11.5px}.toriinfo .tk{display:flex;gap:12px;flex-wrap:wrap;margin:.3em 0 .5em;color:var(--mute);font-size:11.5px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<h1>Scale Grid</h1>
+<label>Tonic<select id="tonic"></select></label>
+<div class="lab">Scale<div class="sdd" id="scale"><button type="button" id="scalebtn" aria-haspopup="menu" aria-expanded="false"><span></span><i aria-hidden="true">&#9662;</i></button><div class="sdmenu" id="scalemenu" hidden></div></div></div>
+<label>Time signature<input type="text" id="ts" value="4/4" inputmode="text" autocomplete="off" aria-describedby="err"></label>
+<div class="lab">Measures<div class="seg" id="meas"><button data-v="4" aria-pressed="true">4</button><button data-v="8" aria-pressed="false">8</button><button data-v="16" aria-pressed="false">16</button></div></div>
+<div class="tunegrp"><label class="tunelab" title="Choose how the 12 notes are tuned. Preview uses it, and exports carry it as a MIDI tuning message plus a .scl tuning file. Some tunings also set Detune.">Tuning<select id="tuning" aria-label="Tuning"></select></label><button type="button" class="tbtn tuneedit" id="tuneedit" hidden title="Edit the cents" aria-label="Edit the cents">&#9998;</button>
+<div class="tunepanel" id="tunepanel" hidden role="dialog" aria-label="Custom tuning"><p>Type the cents above the starting note (the tonic) for each of the 12 notes. The first note is always 0 and an octave is 1200. Equal temperament is 0, 100, 200 and so on up to 1100.</p><div class="tgrid" id="tgrid"></div><div class="trow"><button type="button" class="tbtn" id="tunereset">Reset to equal temperament</button><button type="button" class="tbtn" id="tunedone">Done</button></div><p class="tmsg" id="tmsg" role="status"></p></div>
+<label class="detunelab" title="Tune every note up or down by up to 100 cents (one semitone). You hear it in playback, and the exported MIDI carries it as pitch bend. Double-click to reset. The randomizers never change it.">Detune <output id="o-detune">0 cents</output><input type="range" id="detune" min="-100" max="100" step="1" value="0" aria-label="Detune in cents"></label></div>
+</div></header>
+<main>
+<p class="sub">Choose a key and scale above, then click cells in the roll to add notes, or press Generate. Everything can be saved as a project or exported as MIDI.</p>
+
+
+<section>
+<h2>Piano roll</h2>
+<details class="setupdet" id="setupdet" open><summary>Grid and range <span class="sumline" id="setupsum"></span></summary>
+<div class="cgroups">
+<div class="cgroup"><div class="cgt">Display</div><div class="controls" style="flex-direction:column;align-items:flex-start;gap:8px">
+<label class="chk"><input type="checkbox" id="dark" checked> Dark grid (uniform rows)</label>
+<label class="chk"><input type="checkbox" id="cb"> Colorblind mode</label>
+<label class="chk" title="Draws a colored line from the end of each note to the start of the next note in the same voice. Notes the generator made as bass or harmony stay in their own colors, and the rest are followed by pitch: a note continues the nearest voice that is free. A line is drawn only when the next note starts within a measure and within an octave."><input type="checkbox" id="vlines"> Voice lines (a color per voice)</label>
+</div></div>
+<div class="cgroup rangebox"><div class="cgt">Range: which notes the roll shows</div>
+<div class="rrow"><label class="rlab" for="rpreset">Start from</label><select id="rpreset" aria-describedby="rangehelp"></select><output id="range" class="rangeout"></output></div>
+<div class="rrow"><span class="rlab">Highest note</span><div class="seg"><button data-e="top" data-d="-12" title="Move the highest note down 12 notes (one octave)">&#9660; Octave</button><button data-e="top" data-d="-1" title="Move the highest note down one note (one piano key)">&#9660; Note</button></div><output id="topname" class="rname"></output><div class="seg"><button data-e="top" data-d="1" title="Move the highest note up one note (one piano key)">&#9650; Note</button><button data-e="top" data-d="12" title="Move the highest note up 12 notes (one octave)">&#9650; Octave</button></div></div>
+<div class="rrow"><span class="rlab">Lowest note</span><div class="seg"><button data-e="bot" data-d="-12" title="Move the lowest note down 12 notes (one octave)">&#9660; Octave</button><button data-e="bot" data-d="-1" title="Move the lowest note down one note (one piano key)">&#9660; Note</button></div><output id="botname" class="rname"></output><div class="seg"><button data-e="bot" data-d="1" title="Move the lowest note up one note (one piano key)">&#9650; Note</button><button data-e="bot" data-d="12" title="Move the lowest note up 12 notes (one octave)">&#9650; Octave</button></div></div>
+<div class="rrow"><span class="rlab">Slide both</span><div class="seg" id="shift"><button data-d="-12" title="Move the whole range down one octave">&#9660; Octave</button><button data-d="-1" title="Move the whole range down one note">&#9660; Note</button><button data-d="1" title="Move the whole range up one note">&#9650; Note</button><button data-d="12" title="Move the whole range up one octave">&#9650; Octave</button></div></div>
+<p class="rangehelp" id="rangehelp">Pick a voice or instrument for a typical range (concert pitch), then fine-tune. Highest and Lowest change one edge; Slide both moves the whole roll. An octave is 12 notes.</p></div>
+</div></details>
+<div id="err" role="alert"></div>
+<div class="polebar"><div class="seg"><button id="addb">+ Add boundary</button><button id="remb">&minus; Remove boundary</button></div><span class="help" tabindex="0" role="note" aria-label="How chord boundaries work"><span class="q">?</span><span class="tip">Drag a ring to resize a chord. Focus a ring and use the arrow keys to nudge it. Double-click a ring, or press Delete, to remove it.</span></span></div>
+<div class="polewrap"><div class="hov" id="hovnote" aria-hidden="true">&ndash;</div><div class="polescroll" id="polescroll"><div class="pole" id="pole"></div></div></div>
+<div class="gridwrap" id="gridwrap"><div class="sizer"><canvas id="gcv" aria-hidden="true"></canvas><canvas id="cv"></canvas></div></div>
+<div class="drumbar" role="group" aria-label="Drums"><b>Drums</b>
+<label class="dg" title="How loud the drums are when you press Play. This only changes what you hear. Exported drum hits keep their own velocities.">Volume<input type="range" id="dvol" min="0" max="100" step="5" value="80"><output id="o-dvol">80%</output></label>
+<label class="chk"><input type="checkbox" id="dplay" checked> Play drums</label>
+<label class="chk" title="Show the percussion lanes (maracas, claves, cowbell, timbale, bongo high and low, conga mute, open and low) above the drum kit lanes. They also appear on their own whenever one of them holds a hit."><input type="checkbox" id="dperc"> Percussion lanes</label>
+<label>Grid<select id="dstep" title="How many drum slots each cell is split into"><option value="1">1 per cell</option><option value="2" selected>2 per cell</option><option value="3">3 per cell</option><option value="4">4 per cell</option><option value="6">6 per cell</option></select></label>
+<button class="tbtn" id="dclear">Clear drums</button>
+<span class="help" tabindex="0" role="note" aria-label="How the drum lane works"><span class="q">?</span><span class="tip">Click a slot to add a hit and drag along a row to paint or erase. Right-click a hit to cycle soft, normal and accent. Click a lane name to mute it while playing. Drums export on MIDI channel 10 as their own track.</span></span></div>
+<div class="drumwrap" id="drumwrap"><div class="sizer"><canvas id="dgcv" aria-hidden="true"></canvas><canvas id="dcv" aria-label="Drum lanes"></canvas></div></div>
+<p class="gridhelp">Click a cell to add a note, drag sideways to lengthen it, click a note to remove it. Right-click a note to add an ornament, or an empty cell to divide it. <details class="more"><summary>More tips</summary>Right-drag across part of a note to place an ornament only there. Right-click an ornament box to change or remove it. Ctrl+Z undoes, Ctrl+Y redoes.</details></p>
+<div class="toolbar" role="toolbar" aria-label="Playback and file">
+<div class="tgrp"><button class="playbtn" id="play">&#9654; Play</button><label><input type="checkbox" id="loop" checked> Loop</label><label>BPM<input type="text" id="bpm" value="120" inputmode="numeric" autocomplete="off"></label></div>
+<div class="tgrp"><button class="tbtn" id="undo" disabled title="Ctrl+Z">Undo</button><button class="tbtn" id="redo" disabled title="Ctrl+Y">Redo</button><button class="tbtn" id="clear">Clear all</button></div>
+<div class="tgrp tright"><button class="tbtn" id="psave" title="Save the whole sketch (scale, range, notes, ornaments, chords, cell divisions) as a project file">Save project</button><button class="tbtn" id="pload" title="Open a project file saved earlier">Load project</button><input type="file" id="pfile" accept=".json,application/json" hidden><button class="xbtn" id="export">&#11015; Export MIDI</button></div>
+<div class="topts"><label class="chk" title="Adds a MIDI tuning message at the start of each pitched track, for instruments that understand it. A .scl tuning file is also included in the export zip."><input type="checkbox" id="tunesx" checked> Send tuning as a MIDI message</label><label class="chk"><input type="checkbox" id="audition" checked> Hear notes as I place them</label><label class="chk" id="onechl" title="Put every note, including ornaments, on MIDI channel 1 so a single instrument plays all of them. Pitch bends then also bend any other notes sounding at the same time."><input type="checkbox" id="onech"> One MIDI channel only</label></div>
+</div>
+<div class="xmsg" id="xmsg" role="status"></div>
+<div class="randbox">
+<div class="genhead"><h3>Generator</h3></div>
+<div class="genbtns"><button type="button" class="xbtn" id="rgo" title="Generate from the current settings">Generate</button><div class="rarow"><button type="button" class="xbtn" id="rall" title="Picks a random key, scale, time signature, length, range and every generator setting, then generates. Cards with a closed lock keep their settings. The Options button chooses what it changes and which scales it may pick.">Randomize All</button><button type="button" class="tbtn" id="raopt" title="Choose what Randomize All changes and which scales it may pick">Options&hellip;</button></div></div>
+<p class="rmsg" id="rmsg" role="status"></p>
+<p class="hint" id="rhint"></p>
+<div class="gcards">
+<div class="gcard"><h4>Melody</h4>
+<div class="lab">Style<select id="rmodesel" aria-label="Melody style"></select><div class="seg" id="rmode" hidden><button data-m="melody" aria-pressed="true">Melody</button><button data-m="aria" aria-pressed="false" title="A singable melody: phrases, breaths, a comfortable range, small leaps that recover, chord tones on strong beats">Aria</button><button data-m="raag" aria-pressed="false" title="Aria phrasing shaped by the scale's raga data: main note, frequent and rare notes, rest notes, ascent and descent paths. Scales without raga data use tonic and fifth weighting.">Raag</button><button data-m="tori" aria-pressed="false" title="Aria phrasing for the Korean tori and jo modes. For scales with recorded principal-tone data, the roll marks the center, final, principal and passing tones, and a card lists them with their sources. In Tori style the selected reading of each role (the first unless you choose another on the card) shapes the melody: principal and final tones are favoured, strong beats use principal, final and center tones, the final ends phrases, and passing tones fall mostly on weak beats. Scales without tori data use plain Aria phrasing.">Tori</button><button data-m="bebop" aria-pressed="false" title="Running eighth notes: chord tones on the beats, scale and chromatic passing notes between them, arpeggio fragments, pickups and phrase endings. Works best with the bebop scales, whose added passing tone keeps chord tones on the beat.">Bebop</button><button data-m="arp" aria-pressed="false">Arpeggio</button><button data-m="riff" aria-pressed="false" title="Rhythm-first riff: one low root, odd-length rhythm cycles, accents">Riff</button><button data-m="block" aria-pressed="false">Block</button></div></div>
+<label>Starting note<select id="rstart"></select></label>
+<div class="gauges"><label class="gauge" id="w-leap"><span>Leap weight</span><output id="o-leap">25%</output><input type="range" id="gleap" min="0" max="100" step="5" value="25"></label><label class="gauge" id="w-rest"><span>Rest weight</span><output id="o-rest">15%</output><input type="range" id="grest" min="0" max="100" step="5" value="15"></label><label class="gauge" id="w-long"><span>Long note weight</span><output id="o-long">30%</output><input type="range" id="glong" min="0" max="100" step="5" value="30"></label><label class="gauge" id="w-dur"><span>Long note duration weight</span><output id="o-dur">50%</output><input type="range" id="gdur" min="0" max="100" step="5" value="50"></label></div>
+<label class="chk"><input type="checkbox" id="rlong" checked> Allow long notes</label>
+<label class="chk"><input type="checkbox" id="rforce"> Force stepwise other way after leap</label>
+<label class="chk"><input type="checkbox" id="rblue" checked> Allow blue notes (never chord tones)</label>
+</div>
+<div class="gcard"><h4>Rhythm</h4>
+<div class="gauges"><label class="gauge" id="w-split"><span>Subdivision weight</span><output id="o-split">15%</output><input type="range" id="gsplit" min="0" max="100" step="5" value="15"></label><label class="gauge" id="w-tie" title="Chance that a part of a divided cell is tied to the part before it (one longer note instead of two)"><span>Tie chance in divided cells</span><output id="o-tie">20%</output><input type="range" id="gtie" min="0" max="100" step="5" value="20"></label><label class="gauge" id="w-gsync" title="Chance that notes start off the beat: a divided cell holds the previous note before its first new note, and beat-start notes may slip early and hold through the beat. Raises the chance of dividing cells."><span>Syncopation weight</span><output id="o-gsync">20%</output><input type="range" id="gsync" min="0" max="100" step="5" value="20"></label></div>
+<div class="row" id="divrow"><span style="font-size:.85rem;color:var(--mute)">Subdivide cells into:</span><label class="chk"><input type="checkbox" id="gdiv2" checked> 2</label><label class="chk"><input type="checkbox" id="gdiv3" checked> 3</label><label class="chk"><input type="checkbox" id="gdiv4" checked> 4</label></div>
+<div class="row"><label class="chk"><input type="checkbox" id="rpat"> Repeat rhythm pattern in</label><label class="chk"><select id="rdiv" aria-label="Rhythm pattern length" disabled><option value="2">halves</option><option value="4">quarters</option><option value="either">halves or quarters (random)</option></select></label></div>
+</div>
+<div class="gcard" id="aricard" hidden><h4>Aria</h4>
+<label>Aria phrase length<select id="raphr"><option value="auto">Auto</option><option value="1">1 measure</option><option value="2">2 measures</option><option value="4">4 measures</option></select></label>
+<div class="gauges">
+<label class="gauge" id="w-amot" title="Chance that later phrases repeat the opening rhythm and shape of the first phrase"><span>Aria motif repetition</span><output id="o-amot">50%</output><input type="range" id="gamot" min="0" max="100" step="5" value="50"></label>
+<label class="gauge" id="w-abr" title="Chance of a short silence (a breath) at the end of each phrase"><span>Aria breath rests</span><output id="o-abr">80%</output><input type="range" id="gabr" min="0" max="100" step="5" value="80"></label>
+<label class="gauge" id="w-awin" title="How tightly the melody keeps to a comfortable singing window. 0% uses the whole range; 100% keeps to about 10 notes."><span>Aria range focus</span><output id="o-awin">70%</output><input type="range" id="gawin" min="0" max="100" step="5" value="70"></label>
+</div></div>
+<div class="gcard" id="toricard" hidden><h4>Tori principal tones</h4><div id="toriinfo" class="toriinfo"></div></div>
+<div class="gcard" id="riffcard"><h4>Riff</h4>
+<div class="gauges"><label class="gauge" id="w-grcycle" title="Length of the repeating riff pattern, in steps. It need not match the bar."><span>Riff cycle length (steps)</span><output id="o-grcycle">10</output><input type="range" id="grcycle" min="3" max="32" step="1" value="10"></label><label class="gauge" id="w-grdens" title="Chance that a step inside a group is a new hit instead of holding the note"><span>Riff hit density</span><output id="o-grdens">60%</output><input type="range" id="grdens" min="0" max="100" step="5" value="60"></label><label class="gauge" id="w-grrest" title="Chance that a group of steps is silent (stop-start feel)"><span>Riff rest weight</span><output id="o-grrest">10%</output><input type="range" id="grrest" min="0" max="100" step="5" value="10"></label><label class="gauge" id="w-grpitch" title="Chance that a group moves off the root to another note of the riff"><span>Riff pitch change weight</span><output id="o-grpitch">25%</output><input type="range" id="grpitch" min="0" max="100" step="5" value="25"></label><label class="gauge" id="w-grmut" title="Chance that each group changes a little every time the cycle repeats"><span>Riff variation weight</span><output id="o-grmut">15%</output><input type="range" id="grmut" min="0" max="100" step="5" value="15"></label><label class="gauge" id="w-grsync" title="Chance that downbeats rest, beat-start hits slip one step early and hold through the beat, and accents move to off-beat hits"><span>Riff syncopation weight</span><output id="o-grsync">25%</output><input type="range" id="grsync" min="0" max="100" step="5" value="25"></label><label class="gauge" id="w-gracc" title="How much louder the first hit of each group is"><span>Riff accent strength</span><output id="o-gracc">50%</output><input type="range" id="gracc" min="0" max="100" step="5" value="50"></label></div>
+<label class="lab">Riff steps per cell<select id="rrsteps"><option value="auto">Auto (16th notes)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+</div>
+<div class="gcard"><h4>Bass</h4>
+<div class="lab" id="bassgrp"><label class="chk" style="margin:0"><input type="checkbox" id="rbass"> Bass (generated first, in the lower part of the roll)</label><select id="rbmodesel" aria-label="Bass style"></select><div class="seg" id="rbmode" hidden><button data-b="drone" aria-pressed="false" title="One held tone, the tonic">Drone</button><button data-b="upscale" aria-pressed="true" title="Stepwise up through the scale, one note per cell">Up Scale</button><button data-b="downscale" aria-pressed="false" title="Stepwise down through the scale, one note per cell">Down Scale</button><button data-b="upchord" aria-pressed="false" title="Stepwise up through the current chord's tones, one note per cell">Up Chord</button><button data-b="downchord" aria-pressed="false" title="Stepwise down through the current chord's tones, one note per cell">Down Chord</button><button data-b="walk" aria-pressed="false" title="Melody with no leaps">Walking</button><button data-b="active" aria-pressed="false" title="Generated the same way as the melody">Active</button><button data-b="rifflock" aria-pressed="false" title="Copies the riff rhythm and accents on the chord root">Riff Lock</button><button data-b="alberti" aria-pressed="false" title="Low, high, middle, high from the chord">Alberti</button></div></div>
+<div class="gauges"><label class="gauge" id="w-brun"><span>Bass run length (notes)</span><output id="o-brun">3</output><input type="range" id="gbrun" min="2" max="7" step="1" value="3"></label><label class="gauge" id="w-contra" title="Only used with the Walking and Active bass styles. When the bass changes note at the same moment as the melody, how strongly the melody avoids moving in the same direction as the bass"><span>Contrary motion weight</span><output id="o-contra">50%</output><input type="range" id="gcontra" min="0" max="100" step="5" value="50"></label></div>
+</div>
+<div class="gcard"><h4>Harmony</h4>
+<div class="row"><label class="chk"><input type="checkbox" id="rharm"> Harmony: chord tones below the melody, above the bass</label><select id="rharmn" aria-label="Harmony voices" disabled><option value="1">1 voice</option><option value="2">2 voices</option><option value="1lock">1 voice riff lock</option><option value="2lock">2 voices riff lock</option><option value="1par">1 voice, parallel thirds</option><option value="1con">1 voice, contrary motion</option><option value="2con">2 voices, contrary motion</option></select></div>
+<div class="gauges"><label class="gauge" id="w-hskip" title="Needs Harmony. Chance that harmony is left out under a melody note (or a run of divided cells) even though it could be placed."><span>Harmony rest weight</span><output id="o-hskip">15%</output><input type="range" id="ghskip" min="0" max="100" step="5" value="15"></label><label class="gauge" id="w-hdrop" title="Needs Harmony. Chance that a harmony chord drops another octave, when that stays above the bass and inside the range."><span>Harmony octave drop</span><output id="o-hdrop">15%</output><input type="range" id="ghdrop" min="0" max="100" step="5" value="15"></label><label class="gauge" id="w-hcopy" title="Needs Harmony. Chance a harmony note copies the melody's ornament. Never when the harmony is a perfect fifth below the melody note."><span>Harmony ornament copy</span><output id="o-hcopy">15%</output><input type="range" id="ghcopy" min="0" max="100" step="5" value="15"></label><label class="gauge" id="w-snip" title="Needs Harmony. Chance a long melody note is cut shorter after the harmony under it was made; the harmony note stays as it was."><span>Melody snip chance</span><output id="o-snip">15%</output><input type="range" id="gsnip" min="0" max="100" step="5" value="15"></label></div>
+</div>
+<div class="gcard"><h4>Drums</h4>
+<label class="chk"><input type="checkbox" id="rdrums"> Generate drums (replaces the drum lane)</label>
+<label>Drum style<select id="rdstyle"><option value="rock">Straight rock</option><option value="half">Half-time</option><option value="four">Four on the floor</option><option value="break">Breakbeat</option><option value="djent">Djent (kick locked to the riff)</option><option value="cuban">Afro-Cuban (clave, congas, bongos)</option></select></label>
+<label class="chk"><input type="checkbox" id="rdlock"> Kick follows the riff or melody rhythm</label>
+<div class="gauges">
+<label class="gauge" id="w-dhat" title="How many hat slots are played"><span>Drum hat density</span><output id="o-dhat">70%</output><input type="range" id="gdhat" min="0" max="100" step="5" value="70"></label>
+<label class="gauge" id="w-dghost" title="Chance of quiet extra snare hits between the main ones"><span>Drum ghost-note chance</span><output id="o-dghost">15%</output><input type="range" id="gdghost" min="0" max="100" step="5" value="15"></label>
+<label class="gauge" id="w-dsync" title="Chance of extra kick hits off the beat"><span>Drum syncopation</span><output id="o-dsync">20%</output><input type="range" id="gdsync" min="0" max="100" step="5" value="20"></label>
+<label class="gauge" id="w-dfill" title="Chance of a tom and snare fill at the end of a phrase, with a crash after it"><span>Drum fill chance</span><output id="o-dfill">30%</output><input type="range" id="gdfill" min="0" max="100" step="5" value="30"></label>
+</div></div>
+<div class="gcard"><h4>Chords and ornaments</h4>
+<label class="chk"><input type="checkbox" id="rcount"> Randomize boundary count</label>
+<label class="chk"><input type="checkbox" id="rchords"> Randomize boundary chords</label>
+<div class="gauges">
+<label class="gauge" id="w-prog" title="Needs Randomize boundary chords. At 0% every boundary chord is picked at random. Higher values pick each chord by how well it follows the one before, favoring root movement down a fifth, up a second, and shared notes, and start on chord 1 more often."><span>Progression logic</span><output id="o-prog">70%</output><input type="range" id="gprog" min="0" max="100" step="5" value="70"></label>
+<label class="gauge" id="w-cad" title="Needs Randomize boundary chords and at least two chord sections. Sets the last two chords: perfect is V to I, plagal is IV to I, deceptive is V to vi (or bVI), half ends on V. Auto picks among the ones this scale has."><span>Ending cadence</span><select id="rcad" aria-label="Ending cadence"><option value="auto">Auto</option><option value="perfect">Perfect (V to I)</option><option value="plagal">Plagal (IV to I)</option><option value="deceptive">Deceptive (V to vi)</option><option value="half">Half (ends on V)</option><option value="none">None</option></select></label>
+<label class="gauge" id="w-spre" title="Needs Randomize boundary chords. Chance that the chord before a V chord is swapped for a predominant: the Neapolitan chord or an Italian, German or French sixth, when the scale allows one. With Randomize boundary count on, only the last beat or two of the section changes."><span>Predominant chord chance</span><output id="o-spre">0%</output><input type="range" id="gspre" min="0" max="100" step="5" value="0"></label>
+<label class="gauge" id="w-sdom" title="Needs Randomize boundary chords. Chance that the chord before a major or minor chord is swapped for its secondary dominant (the dominant seventh a fifth above it), when the scale allows one. With Randomize boundary count on, only the last beat or two of the section changes."><span>Secondary dominant chance</span><output id="o-sdom">0%</output><input type="range" id="gsdom" min="0" max="100" step="5" value="0"></label><label class="gauge" id="w-orn"><span>Ornament weight</span><output id="o-orn">20%</output><input type="range" id="gorn" min="0" max="100" step="5" value="20"></label></div>
+<label class="chk" id="w-ornuse" title="Applies in the Raag style on a scale with raga data. Each raga gamaka is only placed where its usage line says it belongs, such as a rising slide on a note approached from below."><input type="checkbox" id="rornuse" checked> Raga gamakas follow their intended use</label>
+</div>
+</div>
+</div>
+</section>
+
+<section id="banksec"><details id="bankdet" open>
+<summary><h2>Variations</h2></summary>
+<p class="sub">Make a batch of generated pieces, listen to them, star the ones you like and export them. Making a batch leaves your current sketch and generator settings as they were.</p>
+<div class="bankbar">
+<div class="bgrp"><span class="bgt">Make</span><label>How many<select id="bn"><option>4</option><option selected>8</option><option>12</option><option>20</option></select></label>
+<label>using<select id="bmethod"><option value="current">current generator settings</option><option value="heavy">Randomize All (uses its options and locks)</option></select></label>
+<button class="xbtn" id="bmake">Make variations</button></div>
+<div class="bgrp"><span class="bgt">Listen</span><button class="tbtn" id="bplayall">&#9654; Play through</button>
+<label class="chk"><input type="checkbox" id="bendless"> Endless (make a new one when the list ends)</label>
+<label class="chk"><input type="checkbox" id="bfavonly"> Starred only</label></div>
+<div class="bgrp"><span class="bgt">Save and export</span><button class="tbtn" id="bexp">&#11015; Export starred (zip)</button><button class="tbtn" id="bsave">Save bank</button><button class="tbtn" id="bload">Load bank</button><input type="file" id="bfile" accept=".json,application/json" hidden></div>
+<div class="bgrp bright"><span class="bgt">Tidy</span><button class="tbtn" id="bclear">Clear Unstarred</button><button class="tbtn" id="bclearall" title="Removes every variation, starred ones too (press twice)">Clear</button></div>
+</div>
+<div class="bank" id="bank"></div>
+<div class="xmsg" id="bmsg" role="status"></div>
+</details></section>
+
+<section>
+<details class="scaleinfo">
+<summary>Scale details and chords</summary>
+<div class="notes" id="notes"></div>
+<h2>Chords built on each degree</h2>
+<div class="legend" id="legend"></div>
+<div class="chords" id="chords"></div>
+</details>
+</section>
+<section class="gamsec" id="gamsec"><details id="gamdet">
+<summary><h2>Ornament library</h2></summary>
+<p class="sub">Stored copies of single-ornament MIDI snippets, all on C4 and exactly one bar long (4 beats at 480 ticks per beat), so they can be stretched to any length later. On the piano roll, "one step" means the distance to the neighbouring note of the current scale, so the depth adapts (Play below does the same on C4); the downloaded files use a fixed two semitones. Right-click a note in the piano roll to use one. Items marked "from recordings" are averages of real bends in the raag MIDI files.</p>
+<div class="gamtop"><button id="gamall">&#11015; Download all (zip)</button><label class="chk" style="flex-direction:row;align-items:center;gap:7px;color:var(--mute)">Speed<select id="gamspd"><option value="1">1 bar = 2 s</option><option value="2">1 bar = 4 s</option><option value="0.5">1 bar = 1 s</option></select></label></div>
+<div class="gamlist" id="gamlist"></div>
+<div class="xmsg" id="gammsg" role="status"></div>
+</details></section>
+<section>
+<details class="scaleinfo aboutinfo" id="aboutinfo">
+<summary>About, sources and credits</summary>
+<p>Scale Grid shows scales and modes from many musical traditions on a piano roll, plays them, and generates melodies, chords and drum patterns from them.</p>
+<p><b>Read the note sets as approximations.</b> Every scale is stored as notes on the twelve keys of a piano. Many traditions use pitches that fall between those keys. Where a source gives measured or theoretical tunings they are offered as optional tuning presets, and a preset is never applied unless you choose it.</p>
+<p><b>Sources.</b> Each scale's source, how sure it is, and its caveats are shown under Scale details and chords. Entries that rest on one secondary source, or whose notation could not be read, are marked as lower confidence there. Selected references:</p>
+<ul>
+<li>Georgian tuning: Scherbaum et al., <i>Tuning Systems of Traditional Georgian Singing</i>, Musicologist 6(2), 2022</li>
+<li>Thai modes and tuning: Morton, <i>The Traditional Music of Thailand</i> (Journal of the Siam Society); Garzoli, <i>The Myth of Equidistance in Thai Tuning</i>, 2015</li>
+<li>Vietnamese modes: Nguyen Vinh Bao, introduction to Vietnamese music</li>
+<li>Klezmer modes: Malin, <i>Modes in Klezmer Music: A Corpus Study</i>, Music Theory Online 31.3, 2025</li>
+<li>Flamenco modes: Fernandez Marin, <i>La terminologia musical del flamenco</i>, Revista de Flamencologia 30</li>
+<li>Korean folk and pansori modes: National Gugak Center encyclopedia; Jung 2021 (abstract); Oh 2026 (relayed, not checked against the original)</li>
+<li>Central Asian Shashmaqom: Levin et al., <i>The Music of Central Asia</i>, 2016</li>
+<li>Romanian and Armenian entries: Iosif 2016; Navoyan (Komitas Museum-Institute yearbook IV)</li>
+</ul>
+<p>Font: Instrument Sans, copyright 2022 The Instrument Sans Project Authors, used under the SIL Open Font License 1.1 (<a href="progressiongenerator3/fonts/OFL.txt" target="_blank" rel="noopener">license text</a>).</p>
+</details>
+</section>
+</main>
+
+<!-- Scale data now lives in scales/*.js (loaded below). ornament-data stays here. -->
+
+
+<script type="application/json" id="ornament-data">[{"name":"Slide Down One Step","desc":"Use at the end of a long note that leads down to the next note.","file":"slide-down-one-step.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAzwD/UQMHoSAA/wMTU2xpZGUgRG93biBPbmUgU3RlcACwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAADgAEAAkDxkgizgfD8e4FI/HuB9Ph7gfj0e4Fo8HuATOx7gLDke4Cg3HuALNR7gVzIe4A8wHuA2LR7gTyoe4F4nHuBkJB7gZiEe4GYeHuBoGx7gbRge4HoVHuAREx7gNRAe4GkNHuAxCx7gDwke4AYHHuAZBR7gSwMe4CACHuAZAR7gOwAe4AkAHuAAAIUUgDwAAP8vAA=="},{"name":"Slide Up One Step","desc":"Use at the end of a long note that leads up to the next note.","file":"slide-up-one-step.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAzQD/UQMHoSAA/wMRU2xpZGUgVXAgT25lIFN0ZXAAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAJA8ZIIs4ARAHuAuQB7gA0Ee4AJCHuAmQx7gbUQe4FRGHuBYSB7gdUoe4ClNHuBxTx7gSlIe4DFVHuAiWB7gHFse4BpeHuAaYR7gGGQe4BNnHuAGah7gb2we4EtvHuAXch7gT3Qe4HF2HuB6eB7gZ3oe4DV8HuBgfR7gZ34e4EV/HuB3fx7gf3+FFIA8AAD/LwA="},{"name":"Scoop Up From Below","desc":"Use at the start of a note you approach from below, such as a rising line.","file":"scoop-up-from-below.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAvgD/UQMHoSAA/wMTU2Nvb3AgVXAgRnJvbSBCZWxvdwCwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAADgAAAAkDxkHuAdAB7gcQAe4HgBHuAuAx7gDwUe4BcHHuBBCR7gCQwe4GwOHuBlER7gcBQe4AkYHuAtGx7gVR4e4AAiHuAoJR7gSSge4GArHuBoLh7gXTEe4Ds0HuB+Nh7gITke4CE7HuB6PB7gJz4e4CQ/HuBtPx7gAECIGoA8AAD/LwA="},{"name":"Drop In From Above","desc":"Use at the start of a note you approach from above, such as a falling line.","file":"drop-in-from-above.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAvQD/UQMHoSAA/wMSRHJvcCBJbiBGcm9tIEFib3ZlALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAOB/fwCQPGQe4GN/HuAPfx7gCH4e4FJ8HuBxeh7gaXge4D92HuB3cx7gFHEe4BtuHuAQax7gd2ce4FNkHuArYR7gAF4e4FhaHuA3Vx7gIFQe4BhRHuAjTh7gRUse4AJJHuBfRh7gX0Qe4AZDHuBZQR7gXEAe4BNAHuAAQIgagDwAAP8vAA=="},{"name":"Half Step Lift","desc":"Use on a long note for a sharp, tense colour. It always moves one semitone, even in a scale with larger steps.","file":"half-step-lift.mid","kind":"bend","adapt":false,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAlgD/UQMHoSAA/wMOSGFsZiBTdGVwIExpZnQAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAJA8ZIFS4AxAHuBRQB7gTUEe4HpCHuBRRB7gSkYe4F9IHuAJSx7gQU0e4ABQHuA/Uh7gd1Qe4CFXHuA2WR7gL1se4AZdHuAzXh7gL18e4HRfHuAAYIh0gDwAAP8vAA=="},{"name":"Quick Wobble","desc":"Use at the start of a medium or long note for a short shiver.","file":"quick-wobble.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAZAD/UQMHoSAA/wMMUXVpY2sgV29iYmxlALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAOAAQACQPGQe4CFtHuB/fx7gIW0e4ABAgRbgIW0e4H9/HuAhbR7gAECMGIA8AAD/LwA="},{"name":"Wide Slow Wobble","desc":"Use on a long note, three beats or more, for a slow swing.","file":"wide-slow-wobble.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAxwD/UQMHoSAA/wMQV2lkZSBTbG93IFdvYmJsZQCwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAADgAEAAkDxkHuBIPR7gUDYe4B8sHuAAIB7gYRMe4DAJHuA4Ah7gAAAe4DgCHuAwCR7gYRMe4AAgHuAfLB7gUDYe4Eg9HuAAQB7gSD0e4FA2HuAfLB7gACAe4GETHuAwCR7gOAIe4AAAHuA4Ah7gMAke4GETHuAAIB7gHywe4FA2HuBIPR7gAECHQIA8AAD/LwA="},{"name":"Flick","desc":"Use at the start of a note for a quick accent.","file":"flick.mid","kind":"bend","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAATAD/UQMHoSAA/wMFRmxpY2sAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAJA8ZB7gW24e4G5/HuBNaB7gAECOCIA8AAD/LwA="},{"name":"Dip and Return","desc":"Use on a held note for a vocal-style sag and recovery.","file":"dip-and-return.mid","kind":"bend","adapt":true,"derived":true,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAABOAD/UQMHoSAA/wMORGlwIGFuZCBSZXR1cm4AsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAJA8ZB7gaDke4FAzHuA5LR7gMyke4HMlHuAyIh7gMR8e4FocHuADGh7gQRce4B4VHuB8Eh7gZBAe4HcOHuAJDR7gHAse4GMJHuAqCB7gcQYe4HgFHuAPBR7gJQQe4EsDHuB8Ah7gLQIe4GgBHuAzAR7gfwAe4E8AHuA1AB7gGgAe4AAAeOAVAB7gMAAe4EoAHuBkAB7gfwAe4BkBHuAzAR7gTgEe4GgBHuASAh7gfAIe4GYDHuBPBB7gbgUe4AwHHuAqCB7gHQoe4CUMHuAtDh7gQxEe4DkVHuAuGR7gbh0e4BwjHuBKKB7gCC4e4AU0HuADOh7gAEAAgDwAAP8vAA=="},{"name":"Lift and Return","desc":"Use on a held note for a vocal-style rise and settle.","file":"lift-and-return.mid","kind":"bend","adapt":true,"derived":true,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAABMgD/UQMHoSAA/wMPTGlmdCBhbmQgUmV0dXJuALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAOAAQACQPGQe4DJGHuBkTB7gFlMe4HVXHuAgXB7gSmAe4CVkHuBLZx7gcWoe4G5tHuAqcB7gZ3Ie4BR1HuABdx7gb3ge4Fx6HuBgex7gZHwe4Gh9HuBCfh7gEX8e4GB/HuB/f4E04HV/HuBBfx7gDH8e4Fd+HuAifh7gbn0e4Dl9HuBafB7gcHse4Ad7HuANeh7gCXke4AV4HuB3dh7gWHUe4Dp0HuAMcx7gHnEe4DFvHuBDbR7gO2se4DNpHuAsZx7gD2Ue4GxiHuBKYB7geF0e4AdbHuAVWB7gGVUe4A1SHuABTx7gYEse4GtHHuB1Qx7gAEAAgDwAAP8vAA=="},{"name":"Grace From Below","desc":"Use on a note you want to approach from the step below.","file":"grace-from-below.mid","kind":"notes","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAASwD/UQMHoSAA/wMQR3JhY2UgRnJvbSBCZWxvdwCwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAACQOmRNgDoAAJA8ZI4zgDwAAP8vAA=="},{"name":"Grace From Above","desc":"Use on a note you want to approach from the step above.","file":"grace-from-above.mid","kind":"notes","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAASwD/UQMHoSAA/wMQR3JhY2UgRnJvbSBBYm92ZQCwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAACQPmRNgD4AAJA8ZI4zgDwAAP8vAA=="},{"name":"Quick Dip Below","desc":"Use on a note of two beats or more for a small step down and back.","file":"quick-dip-below.mid","kind":"notes","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAUgD/UQMHoSAA/wMPUXVpY2sgRGlwIEJlbG93ALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAJA8ZGCAPAAAkDpkYIA6AACQPGSNQIA8AAD/LwA="},{"name":"Quick Hop Above","desc":"Use on a note of two beats or more for a small step up and back.","file":"quick-hop-above.mid","kind":"notes","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAUgD/UQMHoSAA/wMPUXVpY2sgSG9wIEFib3ZlALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAJA8ZGCAPAAAkD5kYIA+AACQPGSNQIA8AAD/LwA="},{"name":"Rapid Alternation","desc":"Use on a held note, three beats or more, for a trill-like finish.","file":"rapid-alternation.mid","kind":"notes","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAZAD/UQMHoSAA/wMRUmFwaWQgQWx0ZXJuYXRpb24AsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAAkDxkTYA8AACQOmRNgDoAAJA8ZEyAPAAAkDpkTYA6AACQPGSMTYA8AAD/LwA="},{"name":"Zigzag Cascade","desc":"Use on a long note, three beats or more, as an ending flourish.","file":"zigzag-cascade.mid","kind":"notes","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAYQD/UQMHoSAA/wMOWmlnemFnIENhc2NhZGUAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAAkDxkTYA8AACQPmRNgD4AAJA8ZEyAPAAAkDpkTYA6AACQPGSMTYA8AAD/LwA="},{"name":"Kampita","desc":"Use on a held note of two beats or more for a steady shake, especially on a note a raga marks as gamaka-rich.","file":"kampita.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAwQD/UQMHoSAA/wMHS2FtcGl0YQCwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAADgAEAA4ABAAJA8ZB7gRkUe4D5IHuAOOR7gZiwe4FQ4HuBKTR7gX1Ee4ABAHuAhLh7gNjIe4CxHHuAaUx7gLEce4DYyHuAhLh7gAEAe4F9RHuBKTR7gVDge4GYsHuBUOB7gSk0e4F9RHuAAQB7gIS4e4DYyHuAsRx7gAFAe4ExEHuAsOh7gJzwegDwAAOAAQAD/LwA="},{"name":"Andolita","desc":"Use on a long note, three beats or more, for a slow, wide swing, such as Ga in Todi or Kalyani.","file":"andolita.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAwgD/UQMHoSAA/wMIQW5kb2xpdGEAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAOAAQACQPGQe4BJDHuALSx7gdFMe4FJYHuAmVB7gH0Ye4Fs2HuAwKR7gMCEe4E8gHuAiJx7gYTMe4BFDHuBkUR7gHFwe4ABgHuAcXB7gZFEe4BFDHuBhMx7gIice4E8gHuAwIR7gMCke4Fs2HuBtRR7gbk8e4D1SHuB3Th7gKEge4C5CHoA8AADgAEAA/y8A"},{"name":"Etra Jaru","desc":"Use on a note you approach from below, as in a rising phrase.","file":"etra-jaru.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAwwD/UQMHoSAA/wMJRXRyYSBKYXJ1ALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAOAAQADgAAAAkDxkHuAOAR7gGgQe4HMIHuBsDh7gVRUe4AAdHuA+JB7gYCse4DcyHuAUOB7gSDwe4CQ/HuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB6APAAA4ABAAP8vAA=="},{"name":"Irakka Jaru","desc":"Use on a note you approach from above, as in a falling phrase.","file":"irakka-jaru.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAxQD/UQMHoSAA/wMLSXJha2thIEphcnUAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAOB/fwCQPGQe4HJ+HuBmex7gDXce4BRxHuArah7gAGMe4EJbHuAgVB7gSU0e4GxHHuA4Qx7gXEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHoA8AADgAEAA/y8A"},{"name":"Nokku","desc":"Use at the start of a note to stress it, such as the first note of a phrase.","file":"nokku.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAvwD/UQMHoSAA/wMFTm9ra3UAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAOBNGQCQPGQe4G0uHuANRB7gWk8e4B1NHuAeSR7gc0Qe4DZBHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHoA8AADgAEAA/y8A"},{"name":"Orikai","desc":"Use at the end of a held note that is about to move on, especially in a descending phrase.","file":"orikai.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAwAD/UQMHoSAA/wMGT3Jpa2FpALBlAACwZAAAsAYCALAmAACwZX8AsGR/AMAAAOAAQADgAEAAkDxkHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gGkQe4AlYHuAlcB7gJH8e4DB6HuAqZx7gb1Ae4FVBHuAAQB6APAAA4ABAAP8vAA=="},{"name":"Odukkal","desc":"Use on a held note of two beats or more for a mid-note pull, as in a slow alapana-style phrase.","file":"odukkal.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAwQD/UQMHoSAA/wMHT2R1a2thbACwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAADgAEAA4ABAAJA8ZB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gXEAe4G1HHuAgVB7gAGMe4BRxHuBmex7gf38e4CB9HuAAdh7gYGse4ABgHuAgVB7gAEoe4GBCHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAegDwAAOAAQAD/LwA="},{"name":"Vali","desc":"Use on a held note of two beats or more that has a close neighbour below it in the scale.","file":"vali.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAvgD/UQMHoSAA/wMEVmFsaQCwZQAAsGQAALAGAgCwJgAAsGV/ALBkfwDAAADgAEAA4ABAAJA8ZB7gAEAe4H8+HuA9NR7gMyYe4CoXHuBnDR7gLQ4e4DsWHuBXIh7gZi8e4E46HuBxPx7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAe4ABAHuAAQB7gAEAegDwAAOAAQAD/LwA="},{"name":"Ravai","desc":"Use on a note you approach from below, for a quick touch of the note under it.","file":"ravai.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAARQD/UQMHoSAA/wMFUmF2YWkAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAJA6ZIEGgDoAAJA8ZIY6gDwAAP8vAA=="},{"name":"Sphurita","desc":"Use on a note that repeats the one before it in an ascending phrase.","file":"sphurita.mid","kind":"raga","adapt":true,"derived":false,"b64":"TVRoZAAAAAYAAAABAeBNVHJrAAAAUAD/UQMHoSAA/wMIU3BodXJpdGEAsGUAALBkAACwBgIAsCYAALBlfwCwZH8AwAAA4ABAAJA8ZIMwgDwAAJA6ZGCAOgAAkDxkgzCAPAAA/y8A"}]</script>
+
+<script>const SCALE_DATA=[];</script>
+<script src="progressiongenerator3/scales/western.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/north-america.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/south-america.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/europe.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/middle-east.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/india-north.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/india-south.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/east-asia.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/eponymous.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/central-asia.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/indonesia.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/scales/africa.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/core.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/tori.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/roll.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/tuning.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/playback.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/generate.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/styles.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/randomize.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/drums.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/export.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/menu.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/ornaments.js?v=141" charset="utf-8"></script>
+<script src="progressiongenerator3/js/bank.js?v=141" charset="utf-8"></script>
+
+</body>
+</html>

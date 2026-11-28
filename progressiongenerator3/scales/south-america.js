@@ -1,0 +1,14 @@
+/* Scales: South America: Andes and Brazil. One scale per line, in the same JSON form as before (name, category, ascending and descending notes, blue notes, sources, tuning, tori data).
+   Add a scale by adding a line here; the order in this file is the order inside each menu group. */
+SCALE_DATA.push(
+/* America South - Andes */
+{"name":"Andean Minor Pentatonic","category":"America South - Andes","ascending":{"normal":[0,3,5,7,10],"passing":[]},"descending":{"normal":[10,7,5,3,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Pentatonic_scale (Andean music: the pentatonic scale is used mostly in its minor form); en.wikipedia.org/wiki/Sanjuanito (pentatonic melodies in minor mode)"},
+{"name":"Andean Major Pentatonic","category":"America South - Andes","ascending":{"normal":[0,2,4,7,9],"passing":[]},"descending":{"normal":[9,7,4,2,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Pentatonic_scale (sometimes major)"},
+{"name":"Huayno Pentatonic","category":"America South - Andes","ascending":{"normal":[0,2,5,7,9],"passing":[]},"descending":{"normal":[9,7,5,2,0],"passing":[]},"blue":[],"source":"britannica.com/art/huayno (the example scale given is D E G A B, shown here on D)"},
+{"name":"Siku Ch'alla (Minor Row)","category":"America South - Andes","ascending":{"normal":[0,2,3,5,7,8,10],"passing":[]},"descending":{"normal":[10,8,7,5,3,2,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Siku_(instrument) (ch'alla siku tuned in E minor / G major, ira E G B D F# A plus arka D F# A C E G B)"},
+{"name":"Siku Ch'alla (Major Row)","category":"America South - Andes","ascending":{"normal":[0,2,4,5,7,9,11],"passing":[]},"descending":{"normal":[11,9,7,5,4,2,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Siku_(instrument) (same instrument, read from G)"},
+/* America South - Brazil */
+{"name":"Escala Nordestina (Mixolydian)","category":"America South - Brazil","ascending":{"normal":[0,2,4,5,7,9,10],"passing":[]},"descending":{"normal":[10,9,7,5,4,2,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Escala_nordestina (the northeastern scale is most often the Mixolydian mode, used in baião and frevo)"},
+{"name":"Escala Nordestina Dorian","category":"America South - Brazil","ascending":{"normal":[0,2,3,5,7,9,10],"passing":[]},"descending":{"normal":[10,9,7,5,3,2,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Escala_nordestina (Dorian, the Mixolydian with a lowered third)"},
+{"name":"Escala Nordestina Lydian (Acoustic)","category":"America South - Brazil","ascending":{"normal":[0,2,4,6,7,9,10],"passing":[]},"descending":{"normal":[10,9,7,6,4,2,0],"passing":[]},"blue":[],"source":"en.wikipedia.org/wiki/Escala_nordestina (Lydian with a flattened seventh, the acoustic scale; the page calls it less common in practice)"}
+);
