@@ -2006,7 +2006,9 @@
                 <p>A <strong>title bar</strong> runs along the top of a window. In the Windows OS, a window has three
                     (3) buttons at
                     the top right: minimize, restore down/maximize, and close. (Closing a window sends a close request
-                    to the application, which may exit or keep running in the background.)</p>
+                    to the application, which may exit or keep running in the background.) On a Mac, the three buttons
+                    (close, minimize, and full screen) are at the top left, and the menu bar runs along the top of the
+                    screen instead of inside the window.</p>
                 <p>A <strong>menu bar</strong>, usually located just under the title bar, is a horizontal bar of
                     drop-down menus such as File, Edit, View, and
                     Help. Sometimes the title bar and menu bar are the same bar.</p>
@@ -2094,7 +2096,7 @@
                     <p>A <strong>color picker</strong>: <input type="color" aria-label="Color"></p>
                     <hr>
                     <p>A <strong>file picker</strong>. In practice, I'd call this the <strong>Choose File</strong>
-                        button. It opens a File Explorer window.</p>
+                        button. It opens a File Explorer window (a Finder window on a Mac).</p>
                     <input type="file" aria-label="File">
                 </div>
             </div>
@@ -3848,6 +3850,27 @@
                             rel="noopener noreferrer">releases page</a>). It works well for me but may not
                         be the most modern free tool.</p>
                 </div>
+                <p>DITA OT runs on Java, so install Java first. DITA OT 4.x needs Java 17 or later. The free Temurin
+                    version from <a href="https://adoptium.net/" target="_blank" rel="noopener noreferrer">adoptium.net</a>
+                    works well.</p>
+                <div class="os-tabs" role="group" aria-label="Choose your operating system">
+                    <button type="button" class="os-tab" data-os-set="win">Windows</button>
+                    <button type="button" class="os-tab" data-os-set="mac">macOS</button>
+                </div>
+                <div class="os-pane" data-os="win">
+                    <ol>
+                        <li>From adoptium.net, download the Windows installer (.msi) and run it.</li>
+                        <li>In the installer, turn on <strong>Set JAVA_HOME variable</strong>.</li>
+                        <li>Open a new console and enter <code>java -version</code>. The Java version displays.</li>
+                    </ol>
+                </div>
+                <div class="os-pane" data-os="mac">
+                    <ol>
+                        <li>From adoptium.net, download the macOS installer (.pkg) and run it. Choose aarch64 for a Mac
+                            with an Apple chip (M1 or later), or x64 for an older Intel Mac.</li>
+                        <li>Open a new Terminal window and enter <code>java -version</code>. The Java version displays.</li>
+                    </ol>
+                </div>
                 <p>Download the DITA OT here: <a href="https://www.dita-ot.org/" target="_blank"
                         rel="noopener noreferrer">dita-ot.org</a></p>
                 <p>Info about the com.elovirta.ooxml plugin is available here:
@@ -4168,6 +4191,14 @@
                 <p>Also, never open this file in Word itself, especially with autosave turned on. Doing this will
                     scramble and delete anything you have customized. I recommend keeping backups here in a folder.
                 </p>
+                <div class="callout">
+                    <p>On a Mac, double-clicking Normal.zip extracts it to a folder instead of opening it. Edit the files
+                        in that folder. Don't use Finder's <strong>Compress</strong> to put it back together, because it
+                        adds hidden files and an extra folder level that can break the file. Instead, open Terminal in
+                        the extracted folder and enter
+                        <code>zip -r ../Normal.docx . -x ".*" -x "__MACOSX/*"</code>, then copy the new Normal.docx
+                        back into the plugin's resources folder.</p>
+                </div>
                 <h2>Headers and Footers</h2>
                 <p>This Word file contains the header and footer information. It links them via named ids to the
                     <code>w:sectPr</code>
