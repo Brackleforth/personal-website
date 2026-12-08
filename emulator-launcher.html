@@ -114,28 +114,23 @@ p { margin: 0; }
 }
 
 
-/* Features, one section per tab of the program */
-.tabs-grid {
+/* Features: three tiles */
+.feature-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px 32px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
 }
 
-.tab-section h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    letter-spacing: 0.1em;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #000000;
-}
-
-.tab-section ul {
-    margin: 0;
-    padding-left: 20px;
+.feature-tile {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 2px solid #BDBDBD;
 }
+
+.feature-tile span { font-size: 15px; color: var(--muted); }
 
 .download-row {
     display: flex;
@@ -290,17 +285,6 @@ p { margin: 0; }
 
 .tile:hover { border-color: #000000; }
 
-.tile .tag {
-    display: block;
-    margin-top: 2px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-}
-
-.tile[aria-pressed="true"] .tag { color: #CCCCCC; }
-
 .tile[aria-pressed="true"] {
     background: #000000;
     border-color: #000000;
@@ -398,44 +382,10 @@ p { margin: 0; }
 
     <section class="box" aria-labelledby="about-title">
         <h2 id="about-title">FEATURES</h2>
-        <p class="center"><strong>Global Hardcore/Casual toggle:</strong> one switch sets the mode in every supported emulator before each launch.</p>
-        <div class="tabs-grid">
-            <div class="tab-section">
-                <h3>HOME</h3>
-                <ul>
-                    <li>Recently played list</li>
-                    <li>One-time, daily and weekly reminders</li>
-                    <li>Target achievement, always in view</li>
-                    <li>Achievement list with missable, progression and win-condition tags</li>
-                </ul>
-            </div>
-            <div class="tab-section">
-                <h3>SYSTEMS</h3>
-                <ul>
-                    <li>System cards for RetroArch cores and standalone emulators</li>
-                    <li>Automatic RetroAchievements matching, box art and descriptions</li>
-                    <li>Manual linking for unmatched games</li>
-                    <li>Per-game guide pages and Dolphin cheat codes</li>
-                </ul>
-            </div>
-            <div class="tab-section">
-                <h3>GROUPS</h3>
-                <ul>
-                    <li>Custom game collections</li>
-                    <li>Smart groups based on achievement progress</li>
-                    <li>System and title filters</li>
-                    <li>Retro Ratio sorting</li>
-                </ul>
-            </div>
-            <div class="tab-section">
-                <h3>SETTINGS</h3>
-                <ul>
-                    <li>System and emulator setup</li>
-                    <li>RetroAchievements account and API key</li>
-                    <li>Automatic emulator sign-in</li>
-                    <li>Display and launch options</li>
-                </ul>
-            </div>
+        <div class="feature-tiles">
+            <div class="feature-tile"><strong>One toggle</strong><span>Hardcore or casual, set in every emulator before each launch</span></div>
+            <div class="feature-tile"><strong>Smart groups</strong><span>Lists that populate based on achievement progress, like “Started, not mastered”</span></div>
+            <div class="feature-tile"><strong>Missables first</strong><span>Sorts achievements by tag, including a custom “target” and “ignore,” to freely organize and plan your sessions</span></div>
         </div>
     </section>
 
@@ -463,7 +413,8 @@ p { margin: 0; }
             </li>
             <li>Add BIOS files:
                 <ol>
-                    <li>From File Explorer, copy any BIOS files a console needs to the folder listed in its <a href="#consoles">Supported Consoles</a> entry.</li>
+                    <li>To review which of your consoles need BIOS files, see the <a href="#consoles">Supported Consoles</a> card.</li>
+                    <li>From File Explorer, copy each BIOS file to the folder listed in its console's entry.</li>
                 </ol>
             </li>
             <li>Set up your RetroAchievements account:
@@ -485,7 +436,7 @@ p { margin: 0; }
                             <li>Recommended: Apple II, PC-8000/8800, Amstrad CPC, and MSX, so the disks of multi-disk games stay together.</li>
                             <li>Not needed: cartridge consoles, PlayStation 2, GameCube, Wii, PSP, and arcade, where each game is one file.</li>
                         </ul>
-                        These consoles are also marked SUBFOLDERS in the <a href="#consoles">Supported Consoles</a> card.</li>
+                        Each console's entry in the <a href="#consoles">Supported Consoles</a> card also says whether it needs subfolders.</li>
                     <li>From the emulator launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
                     <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The emulator launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
                     <li>From the <strong>Settings</strong> tab, click <strong>Check for updates</strong> and wait for it to finish. Your games now appear in the <strong>Systems</strong> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
@@ -520,7 +471,6 @@ p { margin: 0; }
             <span><span class="band optional"></span>BIOS optional or recommended</span>
             <span><span class="band required"></span>BIOS required</span>
         </div>
-        <p class="note center">Consoles marked SUBFOLDERS need one subfolder per game in their game folder.</p>
         <div id="chart"></div>
         <p class="note">
             The launcher doesn't include or download BIOS files. Dump them from a console you own.
@@ -815,7 +765,6 @@ function detailFor(c) {
             b.type = "button";
             b.setAttribute("aria-pressed", "false");
             b.innerHTML = '<span>' + c.name +
-                (c.folders ? '<span class="tag">' + (c.folders === "game" ? "SUBFOLDERS" : "SUBFOLDERS RECOMMENDED") + '</span>' : '') +
                 '</span>';
             b.title = "BIOS: " + (c.label || STATUS[c.status]);
             b.addEventListener("click", function () {
