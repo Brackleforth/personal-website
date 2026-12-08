@@ -559,7 +559,7 @@ p { margin: 0; }
 var RA = "RetroArch's system folder";
 var CASE = "Capital letters don't matter.";
 var EXACT = "Use the exact name shown. " + CASE;
-var ARCADIA = "WinArcadia is one of RetroAchievements' own emulators and loads <code>.bin</code> and <code>.tvc</code> games. If RetroArch doesn't show <code>.tvc</code> files for the AmiArcadia core, update its core info files: <strong>Online Updater</strong> › <strong>Update Core Info Files</strong>.";
+var ARCADIA = "WinArcadia is one of RetroAchievements' own emulators. RetroArch's AmiArcadia core is still in development and isn't an officially supported core, so it isn't recommended yet.";
 
 var CONSOLES = [
     { maker: "Nintendo", name: "NES / Famicom", status: "none",
@@ -705,7 +705,7 @@ var CONSOLES = [
       where: "A folder named <code>fbneo</code> inside " + RA + " (the core's recommended place), or beside the game's own zip",
       extra: "Other arcade games run from their own romset zip." },
     { maker: "Other", name: "Arcadia 2001", status: "none",
-      pick: "WinArcadia", alts: "RetroArch AmiArcadia core <code>amiarcadia_libretro.dll</code>", extra: ARCADIA },
+      pick: "WinArcadia", alts: "", extra: ARCADIA },
     { maker: "Other", name: "Arduboy", status: "none",
       pick: "RetroArch · Arduous core `arduous_libretro.dll`", alts: "RetroArch Ardens (also runs Arduboy FX games)" },
     { maker: "Other", name: "ColecoVision", status: "required",
@@ -714,7 +714,7 @@ var CONSOLES = [
       names: "Must be one of the names the core looks for: `colecovision.rom`, `coleco.rom` or `os7.u2`. " + CASE,
       where: RA },
     { maker: "Other", name: "Elektor TV Games Computer", status: "none",
-      pick: "WinArcadia", alts: "RetroArch AmiArcadia core <code>amiarcadia_libretro.dll</code>", extra: ARCADIA },
+      pick: "WinArcadia", alts: "", extra: ARCADIA },
     { maker: "Other", name: "Fairchild Channel F", status: "required",
       pick: "RetroArch · FreeChaF core `freechaf_libretro.dll`", alts: "",
       files: ["`sl31253.bin` (required)", "`sl31254.bin` (required)", "`sl90025.bin` (optional; used instead of <code>sl31253.bin</code> if present)"],
@@ -724,7 +724,7 @@ var CONSOLES = [
       files: ["`exec.bin` (Executive ROM)", "`grom.bin` (Graphics ROM)"],
       where: RA },
     { maker: "Other", name: "Interton VC 4000", status: "none",
-      pick: "WinArcadia", alts: "RetroArch AmiArcadia core <code>amiarcadia_libretro.dll</code>", extra: ARCADIA },
+      pick: "WinArcadia", alts: "", extra: ARCADIA },
     { maker: "Other", name: "Magnavox Odyssey 2", status: "required",
       pick: "RetroArch · O2EM core `o2em_libretro.dll`", alts: "",
       files: ["`o2rom.bin`"],
