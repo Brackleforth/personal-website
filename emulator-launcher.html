@@ -162,8 +162,6 @@ p { margin: 0; }
     gap: 14px;
 }
 
-.steps > li::marker { font-weight: 700; }
-
 .steps ol {
     margin: 6px 0 0;
     padding-left: 22px;
@@ -445,64 +443,66 @@ p { margin: 0; }
     <section class="box" id="quickstart" aria-labelledby="quickstart-title">
         <h2 id="quickstart-title">QUICK START GUIDE</h2>
         <ol class="steps">
-            <li><strong>Download the launcher, Python and your emulators.</strong>
+            <li>Download the launcher, Python, and your emulators:
                 <ol>
-                    <li>For the Emulator Launcher, use <a href="#download">DOWNLOAD .ZIP</a> at the top of this page, and extract it to a folder of your choice.</li>
-                    <li>For Python, download the latest Python 3 Windows installer from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>.</li>
-                    <li>For emulators, download the ones for your consoles from <a href="#emulators">Emulator Downloads</a> below. <a href="#consoles">Supported Consoles</a> shows which emulator each console uses.</li>
+                    <li>From the top of this page, click <strong>DOWNLOAD .ZIP</strong>, then extract the zip to a folder of your choice.</li>
+                    <li>From <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>, download the latest Python 3 Windows installer.</li>
+                    <li>From the <a href="#emulators">Emulator Downloads</a> card below, download the emulators for your consoles. To see which emulator each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
                 </ol>
             </li>
-            <li><strong>Install Python.</strong>
+            <li>Install Python:
                 <ol>
-                    <li>Run the Python installer. On its first screen, check <em>Add python.exe to PATH</em>, then select <em>Install Now</em>. The checkbox sets up the system variables Windows needs to find Python.</li>
-                    <li>Open Command Prompt and enter <code>pip install pillow</code>. Python and everything the launcher needs are now installed.</li>
+                    <li>From the Python installer's first screen, select the <strong>Add python.exe to PATH</strong> checkbox, then click <strong>Install Now</strong>. The checkbox sets up the system variables Windows needs to find Python.</li>
+                    <li>From Command Prompt, enter <code>pip install pillow</code>. Python and everything the launcher needs are now installed.</li>
                 </ol>
             </li>
-            <li><strong>Download RetroArch cores.</strong>
+            <li>Download RetroArch cores:
                 <ol>
-                    <li>In RetroArch, go to <em>Load Core</em>, scroll to the bottom, and select <em>Download a Core</em>. RetroArch fetches the core list.</li>
-                    <li>Select each core you want. Downloaded cores are marked <code>[#]</code>. For the core to use for each console, see <a href="#consoles">Supported Consoles</a> below.</li>
-                    <li>If a console needs a BIOS, put its files where its Supported Consoles entry says.</li>
+                    <li>From RetroArch, navigate to the <strong>Load Core</strong> menu, scroll to the bottom, and select <strong>Download a Core</strong>. RetroArch fetches the core list.</li>
+                    <li>From the core list, select each core you want. Downloaded cores are marked <code>[#]</code>. To see which core each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
+                    <li>From File Explorer, copy any BIOS files a console needs to the folder listed in its Supported Consoles entry.</li>
                 </ol>
             </li>
-            <li><strong>Set up your RetroAchievements account.</strong>
+            <li>Set up your RetroAchievements account:
                 <ol>
-                    <li>Create a free account at <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>.</li>
-                    <li>On the website, open <em>Settings</em> and copy your <em>Web API Key</em> from the Keys section.</li>
-                    <li>Start the launcher by double-clicking <code>launcher.pyw</code>. In the <em>Settings</em> tab, enter your username and Web API key.</li>
-                    <li>Under <em>Emulator sign-in</em>, select <em>Sign in…</em> and enter your RetroAchievements password. The launcher keeps RetroArch, PCSX2, BizHawk and the RetroAchievements emulators signed in for you; your password isn't saved.</li>
-                    <li>Sign in to DuckStation, Dolphin and PPSSPP from their own achievements settings.</li>
+                    <li>From <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>, create a free account.</li>
+                    <li>From the website's <strong>Settings</strong> page, copy your <strong>Web API Key</strong> from the <strong>Keys</strong> section.</li>
+                    <li>From the launcher's folder, double-click <code>launcher.pyw</code> to start the launcher.</li>
+                    <li>From the <strong>Settings</strong> tab, enter your username and key in the <strong>RetroAchievements username</strong> and <strong>Web API key</strong> fields.</li>
+                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators signed in. Your password isn't saved.</li>
+                    <li>From DuckStation, Dolphin, and PPSSPP, sign in through each emulator's own achievements settings.</li>
                 </ol>
             </li>
-            <li><strong>Add your game folders.</strong>
+            <li>Add your game folders:
                 <ol>
-                    <li>Keep your games in one folder per console. Keep arcade games as <code>.zip</code> files; don't extract them.</li>
-                    <li>Inside the console's folder, use one subfolder per game where a game is several files:
+                    <li>From File Explorer, put your games in one folder per console. Keep arcade games as <code>.zip</code> files; don't extract them.</li>
+                    <li>Inside each console's folder, use one subfolder per game where a game is several files:
                         <ul class="sub">
-                            <li><strong>Needed:</strong> PlayStation, Sega CD, Saturn, Dreamcast, PC Engine CD, Neo Geo CD, PC-FX, Jaguar CD and 3DO. Their games are a <code>.cue</code> or <code>.gdi</code> file plus track files. A game converted to a single <code>.chd</code> file doesn't need one.</li>
-                            <li><strong>Recommended:</strong> Apple II, PC-8000/8800, Amstrad CPC and MSX, so the disks of multi-disk games stay together.</li>
-                            <li><strong>Not needed:</strong> cartridge consoles, PlayStation 2, GameCube, Wii, PSP and arcade, where each game is one file.</li>
+                            <li>Needed: PlayStation, Sega CD, Saturn, Dreamcast, PC Engine CD, Neo Geo CD, PC-FX, Jaguar CD, and 3DO. Their games are a <code>.cue</code> or <code>.gdi</code> file plus track files. A game converted to a single <code>.chd</code> file doesn't need one.</li>
+                            <li>Recommended: Apple II, PC-8000/8800, Amstrad CPC, and MSX, so the disks of multi-disk games stay together.</li>
+                            <li>Not needed: cartridge consoles, PlayStation 2, GameCube, Wii, PSP, and arcade, where each game is one file.</li>
                         </ul>
-                        These consoles are also marked SUBFOLDERS in <a href="#consoles">Supported Consoles</a>.</li>
-                    <li>In the launcher's <em>Settings</em> tab, under <em>Systems</em>, select <em>Add…</em>. Enter a name, browse to the console's game folder, and leave <em>Search subfolders too</em> checked if the games are in subfolders.</li>
-                    <li>Browse to the emulator's <code>.exe</code>. The launcher recognizes the emulator and finds its settings file. For RetroArch, also choose the core. Select <em>OK</em>, and repeat for each console.</li>
-                    <li>Select <em>Check for updates</em> and wait for it to finish. Your games now appear in the <em>Systems</em> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
+                        These consoles are also marked SUBFOLDERS in the <a href="#consoles">Supported Consoles</a> card.</li>
+                    <li>From the launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
+                    <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
+                    <li>From the <strong>Settings</strong> tab, click <strong>Check for updates</strong> and wait for it to finish. Your games now appear in the <strong>Systems</strong> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
                 </ol>
             </li>
-            <li><strong>If you use a controller, set it up in each emulator.</strong>
+            <li>If you use a controller, set it up in each emulator:
                 <ol>
-                    <li>RetroArch: see <a href="https://docs.libretro.com/guides/input-and-controls/" target="_blank" rel="noopener noreferrer">Input and Controls</a>.</li>
-                    <li>PCSX2: see <a href="https://pcsx2.net/docs/post/controllers" target="_blank" rel="noopener noreferrer">Controllers</a>.</li>
-                    <li>Dolphin: see <a href="https://dolphin-emu.org/docs/guides/configuring-controllers/" target="_blank" rel="noopener noreferrer">Configuring Controllers</a>.</li>
-                    <li>PPSSPP: see <a href="https://www.ppsspp.org/docs/settings/controls" target="_blank" rel="noopener noreferrer">Control settings</a>.</li>
-                    <li>DuckStation and BizHawk: use <em>Settings › Controllers</em> and <em>Config › Controllers</em>.</li>
-                    <li>The launcher itself works with an Xbox-style controller with no setup.</li>
+                    <li>For RetroArch, see <a href="https://docs.libretro.com/guides/input-and-controls/" target="_blank" rel="noopener noreferrer">Input and Controls</a>.</li>
+                    <li>For PCSX2, see <a href="https://pcsx2.net/docs/post/controllers" target="_blank" rel="noopener noreferrer">Controllers</a>.</li>
+                    <li>For Dolphin, see <a href="https://dolphin-emu.org/docs/guides/configuring-controllers/" target="_blank" rel="noopener noreferrer">Configuring Controllers</a>.</li>
+                    <li>For PPSSPP, see <a href="https://www.ppsspp.org/docs/settings/controls" target="_blank" rel="noopener noreferrer">Control settings</a>.</li>
+                    <li>From DuckStation, open <strong>Settings</strong> › <strong>Controllers</strong>. From BizHawk, open <strong>Config</strong> › <strong>Controllers</strong>.</li>
+                    <li>The launcher itself works with an Xbox-style controller; no setup is needed.</li>
                 </ol>
             </li>
-            <li><strong>Play.</strong>
+            <li>Play:
                 <ol>
-                    <li>In the launcher, open the <em>Systems</em> tab and select a system card.</li>
-                    <li>Select a game in the list, choose HARDCORE or CASUAL at the top, then select <em>LAUNCH</em>.</li>
+                    <li>From the launcher, click the <strong>Systems</strong> tab, then click a system card.</li>
+                    <li>From the game list, select a game.</li>
+                    <li>From the top of the window, set the toggle to <strong>HARDCORE</strong> or <strong>CASUAL</strong>, then click <strong>LAUNCH</strong>.</li>
                 </ol>
             </li>
         </ol>
