@@ -163,6 +163,29 @@ p { margin: 0; }
 
 .button:hover { background: #333333; color: #FFFFFF; }
 
+/* Emulator downloads */
+.hub {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+}
+
+.hub-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 2px solid #BDBDBD;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.hub-link strong { color: var(--link); }
+.hub-link span { font-size: 15px; color: var(--muted); }
+.hub-link:hover { border-color: #000000; }
+.hub-link:hover strong { color: var(--link-hover); text-decoration: underline; }
+
 /* Console chart */
 .legend {
     display: flex;
@@ -369,13 +392,31 @@ p { margin: 0; }
         </div>
     </section>
 
+    <section class="box" id="emulators" aria-labelledby="emulators-title">
+        <h2 id="emulators-title">EMULATOR DOWNLOADS</h2>
+        <div class="hub">
+            <a class="hub-link" href="https://www.retroarch.com/?page=platforms" target="_blank" rel="noopener noreferrer">
+                <strong>RetroArch</strong><span>Most consoles, through cores from its Online Updater</span></a>
+            <a class="hub-link" href="https://www.duckstation.org/" target="_blank" rel="noopener noreferrer">
+                <strong>DuckStation</strong><span>PlayStation</span></a>
+            <a class="hub-link" href="https://pcsx2.net/downloads" target="_blank" rel="noopener noreferrer">
+                <strong>PCSX2</strong><span>PlayStation 2</span></a>
+            <a class="hub-link" href="https://dolphin-emu.org/download/" target="_blank" rel="noopener noreferrer">
+                <strong>Dolphin</strong><span>GameCube and Wii</span></a>
+            <a class="hub-link" href="https://www.ppsspp.org/download/" target="_blank" rel="noopener noreferrer">
+                <strong>PPSSPP</strong><span>PSP</span></a>
+            <a class="hub-link" href="https://retroachievements.org/downloads" target="_blank" rel="noopener noreferrer">
+                <strong>RetroAchievements emulators</strong><span>RAP64, RAVBA, RASnes9x, RANes, RAMeka, RAQUASI88, RAppleWin</span></a>
+        </div>
+    </section>
+
     <section class="box" id="consoles" aria-labelledby="consoles-title">
         <h2 id="consoles-title">SUPPORTED CONSOLES</h2>
         <p class="center">Click a console to see which emulator to use, and whether it needs a BIOS file.</p>
         <div class="legend" aria-hidden="true">
-            <span><span class="band required"></span>BIOS required</span>
-            <span><span class="band optional"></span>BIOS optional or recommended</span>
             <span><span class="band none"></span>No BIOS needed</span>
+            <span><span class="band optional"></span>BIOS optional or recommended</span>
+            <span><span class="band required"></span>BIOS required</span>
         </div>
         <div id="chart"></div>
         <p class="note">
@@ -393,12 +434,14 @@ p { margin: 0; }
 // Each console: maker group, name, BIOS status for the recommended emulator,
 // the pick, alternatives, the files and where they go.
 var RA = "RetroArch's system folder";
-var CASE = "Capital letters don't matter on Windows, but they do on Linux and macOS.";
+var CASE = "Capital letters don't matter.";
 var EXACT = "Use the exact name shown. " + CASE;
 var CONSOLES = [
-    { maker: "Nintendo", name: "NES / Famicom", status: "none", label: "Famicom Disk System only",
-      pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RANes, RetroArch FCEUmm",
-      bios: "None for cartridges. Famicom Disk System games need `disksys.rom`.",
+    { maker: "Nintendo", name: "NES / Famicom", status: "none",
+      pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RANes, RetroArch FCEUmm" },
+    { maker: "Nintendo", name: "Famicom Disk System", status: "required",
+      pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RetroArch FCEUmm",
+      files: ["`disksys.rom`"],
       where: RA },
     { maker: "Nintendo", name: "SNES / Super Famicom", status: "none",
       pick: "RetroArch · Snes9x core `snes9x_libretro.dll`", alts: "RASnes9x, RetroArch bsnes" },
@@ -415,8 +458,12 @@ var CONSOLES = [
     { maker: "Nintendo", name: "Nintendo DS", status: "optional",
       pick: "RetroArch · melonDS DS core `melondsds_libretro.dll`", alts: "",
       files: ["`bios7.bin`", "`bios9.bin`", "`firmware.bin`"],
+      where: RA + ", or a <code>melonDS DS</code> folder inside it (preferred)" },
+    { maker: "Nintendo", name: "Nintendo DSi", status: "required",
+      pick: "RetroArch · melonDS DS core `melondsds_libretro.dll`", alts: "",
+      files: ["`dsi_bios7.bin`", "`dsi_bios9.bin`", "`dsi_firmware.bin`", "`dsi_nand.bin`"],
       where: RA + ", or a <code>melonDS DS</code> folder inside it (preferred)",
-      extra: "DSi mode needs four more files and isn't covered here." },
+      extra: "All four are needed for DSi games." },
     { maker: "Nintendo", name: "Virtual Boy", status: "none",
       pick: "RetroArch · Beetle VB core `mednafen_vb_libretro.dll`", alts: "" },
     { maker: "Nintendo", name: "GameCube", status: "optional",
