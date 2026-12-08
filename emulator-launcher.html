@@ -302,17 +302,6 @@ p { margin: 0; }
 
 .tile:hover { border-color: #000000; }
 
-.tile .tag {
-    display: block;
-    margin-top: 2px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-}
-
-.tile[aria-pressed="true"] .tag { color: #CCCCCC; }
-
 .tile[aria-pressed="true"] {
     background: #000000;
     border-color: #000000;
@@ -500,7 +489,7 @@ p { margin: 0; }
                             <li>Recommended: Apple II, PC-8000/8800, Amstrad CPC, and MSX, so the disks of multi-disk games stay together.</li>
                             <li>Not needed: cartridge consoles, PlayStation 2, GameCube, Wii, PSP, and arcade, where each game is one file.</li>
                         </ul>
-                        These consoles are also marked SUBFOLDERS in the <a href="#consoles">Supported Consoles</a> card.</li>
+                        Each console's entry in the <a href="#consoles">Supported Consoles</a> card also says whether it needs subfolders.</li>
                     <li>From the emulator launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
                     <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The emulator launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
                     <li>From the <strong>Settings</strong> tab, click <strong>Check for updates</strong> and wait for it to finish. Your games now appear in the <strong>Systems</strong> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
@@ -535,7 +524,6 @@ p { margin: 0; }
             <span><span class="band optional"></span>BIOS optional or recommended</span>
             <span><span class="band required"></span>BIOS required</span>
         </div>
-        <p class="note center">Consoles marked SUBFOLDERS need one subfolder per game in their game folder.</p>
         <div id="chart"></div>
         <p class="note">
             The launcher doesn't include or download BIOS files. Dump them from a console you own.
@@ -830,7 +818,6 @@ function detailFor(c) {
             b.type = "button";
             b.setAttribute("aria-pressed", "false");
             b.innerHTML = '<span>' + c.name +
-                (c.folders ? '<span class="tag">' + (c.folders === "game" ? "SUBFOLDERS" : "SUBFOLDERS RECOMMENDED") + '</span>' : '') +
                 '</span>';
             b.title = "BIOS: " + (c.label || STATUS[c.status]);
             b.addEventListener("click", function () {
