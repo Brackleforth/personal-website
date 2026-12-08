@@ -114,40 +114,23 @@ p { margin: 0; }
 }
 
 
-.highlights {
-    margin: 0 auto;
-    padding-left: 20px;
+/* Features: three tiles */
+.feature-tiles {
     display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 4px 40px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
 }
 
-@media (max-width: 600px) {
-    .highlights { grid-template-columns: 1fr; }
-}
-
-/* Features, one section per tab of the program */
-.tabs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px 32px;
-}
-
-.tab-section h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    letter-spacing: 0.1em;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #000000;
-}
-
-.tab-section ul {
-    margin: 0;
-    padding-left: 20px;
+.feature-tile {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 2px solid #BDBDBD;
 }
+
+.feature-tile span { font-size: 15px; color: var(--muted); }
 
 .download-row {
     display: flex;
@@ -399,46 +382,10 @@ p { margin: 0; }
 
     <section class="box" aria-labelledby="about-title">
         <h2 id="about-title">FEATURES</h2>
-        <p class="center"><strong>Global Hardcore/Casual toggle:</strong> one switch sets the mode in every supported emulator before each launch.</p>
-        <ul class="highlights">
-            <li>Target achievement, always in view</li>
-            <li>Automatic RetroAchievements matching, box art and descriptions</li>
-            <li>Smart groups based on achievement progress</li>
-            <li>Automatic emulator sign-in</li>
-        </ul>
-        <div class="tabs-grid">
-            <div class="tab-section">
-                <h3>HOME</h3>
-                <ul>
-                    <li>Recently played list</li>
-                    <li>One-time, daily and weekly reminders</li>
-                    <li>Achievement list with missable, progression and win-condition tags</li>
-                </ul>
-            </div>
-            <div class="tab-section">
-                <h3>SYSTEMS</h3>
-                <ul>
-                    <li>System cards for RetroArch cores and standalone emulators</li>
-                    <li>Manual linking for unmatched games</li>
-                    <li>Per-game guide pages and Dolphin cheat codes</li>
-                </ul>
-            </div>
-            <div class="tab-section">
-                <h3>GROUPS</h3>
-                <ul>
-                    <li>Custom game collections</li>
-                    <li>System and title filters</li>
-                    <li>Retro Ratio sorting</li>
-                </ul>
-            </div>
-            <div class="tab-section">
-                <h3>SETTINGS</h3>
-                <ul>
-                    <li>System and emulator setup</li>
-                    <li>RetroAchievements account and API key</li>
-                    <li>Display and launch options</li>
-                </ul>
-            </div>
+        <div class="feature-tiles">
+            <div class="feature-tile"><strong>One toggle</strong><span>Hardcore or casual, set in every emulator before each launch</span></div>
+            <div class="feature-tile"><strong>Smart groups</strong><span>Lists that populate based on achievement progress, like “Started, not mastered”</span></div>
+            <div class="feature-tile"><strong>Missables first</strong><span>Sorts achievements by tag, including a custom “target” and “ignore,” to freely organize and plan your sessions</span></div>
         </div>
     </section>
 
