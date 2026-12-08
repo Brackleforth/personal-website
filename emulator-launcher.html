@@ -331,7 +331,7 @@ p { margin: 0; }
             The launcher doesn't include or download BIOS files. Dump them from a console you own.
             "RetroArch's system folder" is set under RetroArch's Settings › Directory › System/BIOS;
             a portable RetroArch uses the <code>system</code> folder beside <code>retroarch.exe</code>.
-            File names are case-sensitive in some cores, so copy them exactly. Details checked
+            Each entry says whether the exact file name matters. Details checked
             December 2026 against each emulator's documentation; cores change, so their own docs win
             if they disagree.
         </p>
@@ -343,6 +343,8 @@ p { margin: 0; }
 // Each console: maker group, name, BIOS status for the recommended emulator,
 // the pick, alternatives, the files and where they go.
 var RA = "RetroArch's system folder";
+var CASE = "Capital letters don't matter on Windows, but they do on Linux and macOS.";
+var EXACT = "Use the exact name shown. " + CASE;
 var CONSOLES = [
     { maker: "Nintendo", name: "NES / Famicom", status: "none", label: "Disk System only",
       pick: "RetroArch · Mesen core", alts: "RANes, RetroArch FCEUmm",
@@ -377,12 +379,14 @@ var CONSOLES = [
 
     { maker: "Sony", name: "PlayStation", status: "required",
       pick: "DuckStation", alts: "RetroArch Beetle PSX, RetroArch SwanStation",
-      files: ["Any PS1 BIOS dump, e.g. `scph5501.bin` (US), `scph5500.bin` (Japan), `scph5502.bin` (Europe)"],
+      files: ["`scph5501.bin` (US)", "`scph5500.bin` (Japan)", "`scph5502.bin` (Europe)"],
+      names: "Any name works in DuckStation: it recognizes a BIOS by its contents, so a dump named something else is fine. Beetle PSX in RetroArch needs exactly the names above.",
       where: "DuckStation's <code>bios</code> folder (Settings › BIOS shows where it is). Put files directly in it, not in a subfolder.",
-      extra: "DuckStation identifies BIOS files by their contents, so the file names don't matter. Beetle PSX does use the exact names above, in " + RA + "." },
+      extra: "You only need the ones for the regions of your games. For Beetle PSX they go in " + RA + "." },
     { maker: "Sony", name: "PlayStation 2", status: "required",
       pick: "PCSX2", alts: "",
-      files: ["A PS2 BIOS dump from your console (any file name)"],
+      files: ["A PS2 BIOS dump from your console"],
+      names: "Any name works: PCSX2 lists every BIOS it finds in the folder, and you pick one.",
       where: "<code>Documents\\PCSX2\\bios</code>, or a <code>bios</code> folder beside the .exe for a portable PCSX2",
       extra: "Pick it afterwards in PCSX2's Settings › BIOS." },
     { maker: "Sony", name: "PSP", status: "none",
@@ -459,16 +463,19 @@ var CONSOLES = [
       pick: "RetroArch · Beetle Cygne core", alts: "" },
     { maker: "Other", name: "ColecoVision", status: "required",
       pick: "RetroArch · Gearcoleco core", alts: "RAMeka",
-      files: ["`colecovision.rom` (`coleco.rom` also works)"],
+      files: ["`colecovision.rom`"],
+      names: "Must be one of the names the core looks for: `colecovision.rom`, `coleco.rom` or `os7.u2`. " + CASE,
       where: RA },
     { maker: "Other", name: "MSX", status: "required",
       pick: "RetroArch · blueMSX core", alts: "",
       files: ["The `Databases` and `Machines` folders"],
+      names: "Keep the folder names exactly as they come in the blueMSX download. " + CASE,
       where: RA,
       extra: "Easiest: RetroArch's Online Updater › Core System Files Downloader › blueMSX.zip puts them there for you." },
     { maker: "Other", name: "3DO", status: "required",
       pick: "RetroArch · Opera core", alts: "",
       files: ["One 3DO BIOS, e.g. `panafz10.bin` (Panasonic FZ-10) or `panafz1.bin` (FZ-1)"],
+      names: "Must be one of the ten names the core knows (its documentation lists them all), so a file named after a different model won't be found. " + CASE,
       where: RA, extra: "Some Japanese games also need a kanji font ROM." },
     { maker: "Other", name: "Apple II", status: "none",
       pick: "RAppleWin", alts: "" }
@@ -512,6 +519,7 @@ function detailFor(c) {
     }
     row("BIOS", bios);
     if (c.where && (c.files || c.bios)) row("Where", c.where);
+    if (c.files || /`/.test(c.bios || "")) row("File names", code(c.names || EXACT));
     if (c.extra) row("Note", c.extra);
     box.appendChild(dl);
     return box;
