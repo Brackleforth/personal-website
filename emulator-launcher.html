@@ -27,9 +27,9 @@
     --muted: #444444;
     --link: #0057B8;
     --link-hover: #003A7A;
-    --required: #B3261E;
-    --optional: #8A5A00;
-    --none: #2E7D32;
+    --required: #1F4E9C;   /* dark blue: needs a BIOS */
+    --optional: #8EBBEB;   /* light blue: can use one */
+    --none: #2E7D32;       /* green: nothing needed */
 }
 
 * { box-sizing: border-box; }
@@ -80,7 +80,7 @@ p { margin: 0; }
 }
 
 .title-box h1 {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 44px;
     letter-spacing: 0.14em;
     color: #000000;
@@ -113,7 +113,6 @@ p { margin: 0; }
     cursor: zoom-in;
 }
 
-.shot figcaption { font-size: 14px; color: var(--muted); text-align: center; }
 
 /* Features, one section per tab of the program */
 .tabs-grid {
@@ -209,7 +208,8 @@ p { margin: 0; }
     padding: 8px 10px;
     background: #FFFFFF;
     border: 2px solid #BDBDBD;
-    border-left-width: 10px;
+    padding-left: 20px;
+    position: relative;
     color: var(--text);
     font-family: inherit;
     font-size: 15px;
@@ -217,17 +217,25 @@ p { margin: 0; }
     cursor: pointer;
 }
 
-.tile.required { border-left-color: var(--required); }
-.tile.optional { border-left-color: var(--optional); }
-.tile.none { border-left-color: var(--none); }
+/* The status band: a plain rectangle along the left edge, inside the border */
+.tile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+}
 
-.tile:hover { border-top-color: #000000; border-right-color: #000000; border-bottom-color: #000000; }
+.tile.required::before { background: var(--required); }
+.tile.optional::before { background: var(--optional); }
+.tile.none::before { background: var(--none); }
+
+.tile:hover { border-color: #000000; }
 
 .tile[aria-pressed="true"] {
     background: #000000;
-    border-top-color: #000000;
-    border-right-color: #000000;
-    border-bottom-color: #000000;
+    border-color: #000000;
     color: #FFFFFF;
 }
 
@@ -268,7 +276,7 @@ p { margin: 0; }
 }
 
 .badge.required { background: var(--required); }
-.badge.optional { background: var(--optional); }
+.badge.optional { background: var(--optional); color: #0B2545; }
 .badge.none { background: var(--none); }
 
 .files { margin: 4px 0 0; padding-left: 20px; }
@@ -299,7 +307,6 @@ p { margin: 0; }
 
     <header class="title-box">
         <h1>EMULATOR LAUNCHER</h1>
-        <p>One window for your games, with RetroAchievements built in</p>
     </header>
 
     <section class="box" aria-labelledby="shot-title">
@@ -309,58 +316,50 @@ p { margin: 0; }
                 <img src="emulator-launcher-screenshot.png" width="1636" height="1066"
                      alt="The Emulator Launcher's Home tab: recently played games on the left, Final Fantasy XII's description, box art and achievement progress on the right, a target achievement and the HARDCORE toggle at the top.">
             </a>
-            <figcaption>The Home tab. Top right: the target achievement and the hardcore/casual toggle.
-                Right side: box art, achievement progress (gold for hardcore) and game details.</figcaption>
         </figure>
     </section>
 
     <section class="box" aria-labelledby="about-title">
         <h2 id="about-title">FEATURES</h2>
+        <p class="center"><strong>Global Hardcore/Casual toggle:</strong> one switch sets the mode in every supported emulator before each launch.</p>
         <div class="tabs-grid">
             <div class="tab-section">
                 <h3>HOME</h3>
                 <ul>
-                    <li>Recently played games, newest first; a game drops off after two weeks without a launch</li>
-                    <li>One-time, daily and weekly reminders, optionally tied to a game, with your choice of when a new day starts</li>
-                    <li>One button at the top switches hardcore and casual mode in whichever emulator the game uses</li>
-                    <li>A target achievement stays in view at the top; click it to jump to its game</li>
-                    <li>Each game's box art, description and achievement progress, with gold for hardcore unlocks</li>
-                    <li>Achievement list with missable, progression and win-condition tags, your own marks, and a Recommended order for what to do next</li>
+                    <li>Recently played list</li>
+                    <li>One-time, daily and weekly reminders</li>
+                    <li>Target achievement, always in view</li>
+                    <li>Achievement list with missable, progression and win-condition tags</li>
                 </ul>
             </div>
             <div class="tab-section">
                 <h3>SYSTEMS</h3>
                 <ul>
-                    <li>A card for each system: a folder of games and the emulator that plays them</li>
-                    <li>Works with RetroArch cores, DuckStation, PCSX2, Dolphin, PPSSPP and RetroAchievements' own emulators (RAP64, RAVBA and more)</li>
-                    <li>Finds each game's RetroAchievements set, box art and description automatically, including arcade titles</li>
-                    <li>Link a game by hand, or pick from close matches, when the automatic search isn't sure</li>
-                    <li>Right-click a game for a guide page that opens when it starts, or, for Dolphin games, cheat codes on or off</li>
-                    <li>Sort by achievement progress, with award circles for Beaten, Completed and Mastered</li>
+                    <li>System cards for RetroArch cores and standalone emulators</li>
+                    <li>Automatic RetroAchievements matching, box art and descriptions</li>
+                    <li>Manual linking for unmatched games</li>
+                    <li>Per-game guide pages and Dolphin cheat codes</li>
                 </ul>
             </div>
             <div class="tab-section">
                 <h3>GROUPS</h3>
                 <ul>
-                    <li>Your own collections of games from any system, in any order</li>
-                    <li>Smart groups that fill themselves, such as Started not mastered, Missables open, Missing achievements or Requires manual RA link</li>
-                    <li>Narrow smart groups by system or by words in the title</li>
-                    <li>Sort by Retro Ratio to see the hardest sets first</li>
-                    <li>Flatten a smart group into a regular one to keep its current games</li>
+                    <li>Custom game collections</li>
+                    <li>Smart groups based on achievement progress</li>
+                    <li>System and title filters</li>
+                    <li>Retro Ratio sorting</li>
                 </ul>
             </div>
             <div class="tab-section">
                 <h3>SETTINGS</h3>
                 <ul>
-                    <li>Add and edit systems, including whether to search subfolders</li>
-                    <li>Your RetroAchievements username and API key, for details and progress</li>
-                    <li>Sign in once and the launcher keeps your emulators signed in</li>
-                    <li>Check for updates to fetch new games, details and progress</li>
-                    <li>Launcher options: minimize while playing, hide region tags, system icons and names in lists</li>
+                    <li>System and emulator setup</li>
+                    <li>RetroAchievements account and API key</li>
+                    <li>Automatic emulator sign-in</li>
+                    <li>Display and launch options</li>
                 </ul>
             </div>
         </div>
-        <p class="note center">Works with a mouse or a controller throughout.</p>
         <div class="download-row">
             <div>
                 <p>Emulator Launcher</p>
@@ -397,7 +396,7 @@ var RA = "RetroArch's system folder";
 var CASE = "Capital letters don't matter on Windows, but they do on Linux and macOS.";
 var EXACT = "Use the exact name shown. " + CASE;
 var CONSOLES = [
-    { maker: "Nintendo", name: "NES / Famicom", status: "none", label: "Disk System only",
+    { maker: "Nintendo", name: "NES / Famicom", status: "none", label: "Famicom Disk System only",
       pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RANes, RetroArch FCEUmm",
       bios: "None for cartridges. Famicom Disk System games need `disksys.rom`.",
       where: RA },
