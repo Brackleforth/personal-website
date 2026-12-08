@@ -443,33 +443,37 @@ p { margin: 0; }
     <section class="box" id="quickstart" aria-labelledby="quickstart-title">
         <h2 id="quickstart-title">QUICK START GUIDE</h2>
         <ol class="steps">
-            <li>Download the launcher, Python, and your emulators:
+            <li>Download the emulator launcher, Python, and your emulators:
                 <ol>
                     <li>From the top of this page, click <strong>DOWNLOAD .ZIP</strong>, then extract the zip to a folder of your choice.</li>
-                    <li>From <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>, download the latest Python 3 Windows installer.</li>
-                    <li>From the <a href="#emulators">Emulator Downloads</a> card below, download the emulators for your consoles. To see which emulator each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
+                    <li>If you need Python, download the latest Python 3 Windows installer from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>.</li>
+                    <li>If you need emulators, download the ones for your consoles from the <a href="#emulators">Emulator Downloads</a> card below. To see which emulator each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
                 </ol>
             </li>
-            <li>Install Python:
+            <li>Install and configure Python:
                 <ol>
                     <li>From the Python installer's first screen, select the <strong>Add python.exe to PATH</strong> checkbox, then click <strong>Install Now</strong>. The checkbox sets up the system variables Windows needs to find Python.</li>
-                    <li>From Command Prompt, enter <code>pip install pillow</code>. Python and everything the launcher needs are now installed.</li>
+                    <li>From Command Prompt, enter <code>pip install pillow</code>. Python and all prerequisite libraries are now installed.</li>
                 </ol>
             </li>
             <li>Download RetroArch cores:
                 <ol>
                     <li>From RetroArch, navigate to the <strong>Load Core</strong> menu, scroll to the bottom, and select <strong>Download a Core</strong>. RetroArch fetches the core list.</li>
-                    <li>From the core list, select each core you want. Downloaded cores are marked <code>[#]</code>. To see which core each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
-                    <li>From File Explorer, copy any BIOS files a console needs to the folder listed in its Supported Consoles entry.</li>
+                    <li>From the core list, select each core you want. Downloaded cores are marked with a green <code>[#]</code>. To see which core each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
+                </ol>
+            </li>
+            <li>Add BIOS files:
+                <ol>
+                    <li>From File Explorer, copy any BIOS files a console needs to the folder listed in its <a href="#consoles">Supported Consoles</a> entry.</li>
                 </ol>
             </li>
             <li>Set up your RetroAchievements account:
                 <ol>
-                    <li>From <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>, create a free account.</li>
+                    <li>If you need a RetroAchievements account, create a free one from <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>.</li>
                     <li>From the website's <strong>Settings</strong> page, copy your <strong>Web API Key</strong> from the <strong>Keys</strong> section.</li>
-                    <li>From the launcher's folder, double-click <code>launcher.pyw</code> to start the launcher.</li>
+                    <li>From the emulator launcher's folder, double-click <code>launcher.pyw</code> to start the emulator launcher.</li>
                     <li>From the <strong>Settings</strong> tab, enter your username and key in the <strong>RetroAchievements username</strong> and <strong>Web API key</strong> fields.</li>
-                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators signed in. Your password isn't saved.</li>
+                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The emulator launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators signed in. Your password isn't saved.</li>
                     <li>From DuckStation, Dolphin, and PPSSPP, sign in through each emulator's own achievements settings.</li>
                 </ol>
             </li>
@@ -483,8 +487,8 @@ p { margin: 0; }
                             <li>Not needed: cartridge consoles, PlayStation 2, GameCube, Wii, PSP, and arcade, where each game is one file.</li>
                         </ul>
                         These consoles are also marked SUBFOLDERS in the <a href="#consoles">Supported Consoles</a> card.</li>
-                    <li>From the launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
-                    <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
+                    <li>From the emulator launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
+                    <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The emulator launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
                     <li>From the <strong>Settings</strong> tab, click <strong>Check for updates</strong> and wait for it to finish. Your games now appear in the <strong>Systems</strong> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
                 </ol>
             </li>
@@ -494,13 +498,14 @@ p { margin: 0; }
                     <li>For PCSX2, see <a href="https://pcsx2.net/docs/post/controllers" target="_blank" rel="noopener noreferrer">Controllers</a>.</li>
                     <li>For Dolphin, see <a href="https://dolphin-emu.org/docs/guides/configuring-controllers/" target="_blank" rel="noopener noreferrer">Configuring Controllers</a>.</li>
                     <li>For PPSSPP, see <a href="https://www.ppsspp.org/docs/settings/controls" target="_blank" rel="noopener noreferrer">Control settings</a>.</li>
-                    <li>From DuckStation, open <strong>Settings</strong> › <strong>Controllers</strong>. From BizHawk, open <strong>Config</strong> › <strong>Controllers</strong>.</li>
-                    <li>The launcher itself works with an Xbox-style controller; no setup is needed.</li>
+                    <li>From DuckStation, open <strong>Settings</strong> › <strong>Controllers</strong>.</li>
+                    <li>From BizHawk, open <strong>Config</strong> › <strong>Controllers</strong>.</li>
+                    <li>The emulator launcher itself works with an Xbox-style controller; no setup is needed.</li>
                 </ol>
             </li>
             <li>Play:
                 <ol>
-                    <li>From the launcher, click the <strong>Systems</strong> tab, then click a system card.</li>
+                    <li>From the emulator launcher, click the <strong>Systems</strong> tab, then click a system card.</li>
                     <li>From the game list, select a game.</li>
                     <li>From the top of the window, set the toggle to <strong>HARDCORE</strong> or <strong>CASUAL</strong>, then click <strong>LAUNCH</strong>.</li>
                 </ol>
