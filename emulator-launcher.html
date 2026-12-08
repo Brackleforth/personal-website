@@ -115,13 +115,27 @@ p { margin: 0; }
 
 .shot figcaption { font-size: 14px; color: var(--muted); text-align: center; }
 
-/* Features + download */
-.features {
+/* Features, one section per tab of the program */
+.tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px 32px;
+}
+
+.tab-section h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #000000;
+}
+
+.tab-section ul {
     margin: 0;
     padding-left: 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 6px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .download-row {
@@ -160,18 +174,18 @@ p { margin: 0; }
     color: var(--muted);
 }
 
-.dot {
+/* BIOS status: a colored band on the left edge */
+.band {
     display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    width: 8px;
+    height: 16px;
     margin-right: 6px;
-    vertical-align: 0;
+    vertical-align: -3px;
 }
 
-.dot.required { background: var(--required); }
-.dot.optional { background: var(--optional); }
-.dot.none { background: var(--none); }
+.band.required { background: var(--required); }
+.band.optional { background: var(--optional); }
+.band.none { background: var(--none); }
 
 .maker h3 {
     margin: 0 0 8px;
@@ -195,6 +209,7 @@ p { margin: 0; }
     padding: 8px 10px;
     background: #FFFFFF;
     border: 2px solid #BDBDBD;
+    border-left-width: 10px;
     color: var(--text);
     font-family: inherit;
     font-size: 15px;
@@ -202,15 +217,19 @@ p { margin: 0; }
     cursor: pointer;
 }
 
-.tile:hover { border-color: #000000; }
+.tile.required { border-left-color: var(--required); }
+.tile.optional { border-left-color: var(--optional); }
+.tile.none { border-left-color: var(--none); }
+
+.tile:hover { border-top-color: #000000; border-right-color: #000000; border-bottom-color: #000000; }
 
 .tile[aria-pressed="true"] {
     background: #000000;
-    border-color: #000000;
+    border-top-color: #000000;
+    border-right-color: #000000;
+    border-bottom-color: #000000;
     color: #FFFFFF;
 }
-
-.tile .dot { flex: none; margin: 0; }
 
 .tile:focus-visible, .button:focus-visible, a:focus-visible {
     outline: 3px solid #000000;
@@ -291,24 +310,57 @@ p { margin: 0; }
                      alt="The Emulator Launcher's Home tab: recently played games on the left, Final Fantasy XII's description, box art and achievement progress on the right, a target achievement and the HARDCORE toggle at the top.">
             </a>
             <figcaption>The Home tab. Top right: the target achievement and the hardcore/casual toggle.
-                Right side: box art, achievement progress (gold for hardcore) and game details.
-                Click to view full size.</figcaption>
+                Right side: box art, achievement progress (gold for hardcore) and game details.</figcaption>
         </figure>
     </section>
 
     <section class="box" aria-labelledby="about-title">
-        <h2 id="about-title">WHAT IT DOES</h2>
-        <ul class="features">
-            <li>Launches games in RetroArch, DuckStation, PCSX2, Dolphin, PPSSPP and RetroAchievements' own emulators</li>
-            <li>One button switches hardcore and casual mode in whichever emulator the game uses</li>
-            <li>Finds each game's RetroAchievements set, box art and description automatically</li>
-            <li>Achievement list with missable and progression tags, plus your own marks</li>
-            <li>Pick a target achievement to keep in view while you play</li>
-            <li>Smart groups, such as "Started, not mastered" sorted by Retro Ratio</li>
-            <li>Per-game guide pages that open when the game starts</li>
-            <li>Dolphin cheat codes on or off per game, without opening Dolphin</li>
-            <li>Works with a controller</li>
-        </ul>
+        <h2 id="about-title">FEATURES</h2>
+        <div class="tabs-grid">
+            <div class="tab-section">
+                <h3>HOME</h3>
+                <ul>
+                    <li>Recently played games, newest first; a game drops off after two weeks without a launch</li>
+                    <li>One-time, daily and weekly reminders, optionally tied to a game, with your choice of when a new day starts</li>
+                    <li>One button at the top switches hardcore and casual mode in whichever emulator the game uses</li>
+                    <li>A target achievement stays in view at the top; click it to jump to its game</li>
+                    <li>Each game's box art, description and achievement progress, with gold for hardcore unlocks</li>
+                    <li>Achievement list with missable, progression and win-condition tags, your own marks, and a Recommended order for what to do next</li>
+                </ul>
+            </div>
+            <div class="tab-section">
+                <h3>SYSTEMS</h3>
+                <ul>
+                    <li>A card for each system: a folder of games and the emulator that plays them</li>
+                    <li>Works with RetroArch cores, DuckStation, PCSX2, Dolphin, PPSSPP and RetroAchievements' own emulators (RAP64, RAVBA and more)</li>
+                    <li>Finds each game's RetroAchievements set, box art and description automatically, including arcade titles</li>
+                    <li>Link a game by hand, or pick from close matches, when the automatic search isn't sure</li>
+                    <li>Right-click a game for a guide page that opens when it starts, or, for Dolphin games, cheat codes on or off</li>
+                    <li>Sort by achievement progress, with award circles for Beaten, Completed and Mastered</li>
+                </ul>
+            </div>
+            <div class="tab-section">
+                <h3>GROUPS</h3>
+                <ul>
+                    <li>Your own collections of games from any system, in any order</li>
+                    <li>Smart groups that fill themselves, such as Started not mastered, Missables open, Missing achievements or Requires manual RA link</li>
+                    <li>Narrow smart groups by system or by words in the title</li>
+                    <li>Sort by Retro Ratio to see the hardest sets first</li>
+                    <li>Flatten a smart group into a regular one to keep its current games</li>
+                </ul>
+            </div>
+            <div class="tab-section">
+                <h3>SETTINGS</h3>
+                <ul>
+                    <li>Add and edit systems, including whether to search subfolders</li>
+                    <li>Your RetroAchievements username and API key, for details and progress</li>
+                    <li>Sign in once and the launcher keeps your emulators signed in</li>
+                    <li>Check for updates to fetch new games, details and progress</li>
+                    <li>Launcher options: minimize while playing, hide region tags, system icons and names in lists</li>
+                </ul>
+            </div>
+        </div>
+        <p class="note center">Works with a mouse or a controller throughout.</p>
         <div class="download-row">
             <div>
                 <p>Emulator Launcher</p>
@@ -322,19 +374,18 @@ p { margin: 0; }
         <h2 id="consoles-title">SUPPORTED CONSOLES</h2>
         <p class="center">Click a console to see which emulator to use, and whether it needs a BIOS file.</p>
         <div class="legend" aria-hidden="true">
-            <span><span class="dot required"></span>BIOS required</span>
-            <span><span class="dot optional"></span>BIOS optional or recommended</span>
-            <span><span class="dot none"></span>No BIOS needed</span>
+            <span><span class="band required"></span>BIOS required</span>
+            <span><span class="band optional"></span>BIOS optional or recommended</span>
+            <span><span class="band none"></span>No BIOS needed</span>
         </div>
         <div id="chart"></div>
         <p class="note">
             The launcher doesn't include or download BIOS files. Dump them from a console you own.
             "RetroArch's system folder" is set under RetroArch's Settings › Directory › System/BIOS;
             a portable RetroArch uses the <code>system</code> folder beside <code>retroarch.exe</code>.
-            Each entry says whether the exact file name matters. Details checked
-            December 2026 against each emulator's documentation; cores change, so their own docs win
-            if they disagree.
+            Each entry says whether the exact file name matters.
         </p>
+        <p class="note">Last updated December 2026</p>
     </section>
 
 </main>
@@ -347,28 +398,28 @@ var CASE = "Capital letters don't matter on Windows, but they do on Linux and ma
 var EXACT = "Use the exact name shown. " + CASE;
 var CONSOLES = [
     { maker: "Nintendo", name: "NES / Famicom", status: "none", label: "Disk System only",
-      pick: "RetroArch · Mesen core", alts: "RANes, RetroArch FCEUmm",
+      pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RANes, RetroArch FCEUmm",
       bios: "None for cartridges. Famicom Disk System games need `disksys.rom`.",
       where: RA },
     { maker: "Nintendo", name: "SNES / Super Famicom", status: "none",
-      pick: "RetroArch · Snes9x core", alts: "RASnes9x, RetroArch bsnes" },
+      pick: "RetroArch · Snes9x core `snes9x_libretro.dll`", alts: "RASnes9x, RetroArch bsnes" },
     { maker: "Nintendo", name: "Nintendo 64", status: "none",
       pick: "RAP64", alts: "RetroArch Mupen64Plus-Next" },
     { maker: "Nintendo", name: "Game Boy / Color", status: "optional",
-      pick: "RetroArch · Gambatte core", alts: "RAVBA, RetroArch mGBA",
+      pick: "RetroArch · Gambatte core `gambatte_libretro.dll`", alts: "RAVBA, RetroArch mGBA",
       files: ["`gb_bios.bin` (Game Boy)", "`gbc_bios.bin` (Game Boy Color)"],
       where: RA, extra: "Only used when the core option “Use official bootloader” is on." },
     { maker: "Nintendo", name: "Game Boy Advance", status: "optional",
-      pick: "RetroArch · mGBA core", alts: "RAVBA",
+      pick: "RetroArch · mGBA core `mgba_libretro.dll`", alts: "RAVBA",
       files: ["`gba_bios.bin`"],
       where: RA, extra: "Only used when the core option “Use BIOS file if found” is on." },
     { maker: "Nintendo", name: "Nintendo DS", status: "optional",
-      pick: "RetroArch · melonDS DS core", alts: "",
+      pick: "RetroArch · melonDS DS core `melondsds_libretro.dll`", alts: "",
       files: ["`bios7.bin`", "`bios9.bin`", "`firmware.bin`"],
       where: RA + ", or a <code>melonDS DS</code> folder inside it (preferred)",
       extra: "DSi mode needs four more files and isn't covered here." },
     { maker: "Nintendo", name: "Virtual Boy", status: "none",
-      pick: "RetroArch · Beetle VB core", alts: "" },
+      pick: "RetroArch · Beetle VB core `mednafen_vb_libretro.dll`", alts: "" },
     { maker: "Nintendo", name: "GameCube", status: "optional",
       pick: "Dolphin", alts: "",
       files: ["`IPL.bin` (the same name for every region)"],
@@ -393,87 +444,87 @@ var CONSOLES = [
       pick: "PPSSPP", alts: "" },
 
     { maker: "Sega", name: "SG-1000", status: "none",
-      pick: "RetroArch · Genesis Plus GX core", alts: "RAMeka" },
+      pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RAMeka" },
     { maker: "Sega", name: "Master System", status: "optional",
-      pick: "RetroArch · Genesis Plus GX core", alts: "RAMeka",
+      pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RAMeka",
       files: ["`bios_U.sms` (US)", "`bios_E.sms` (Europe)", "`bios_J.sms` (Japan)"],
       where: RA, extra: "Only used when the core option “System Boot ROM” is on." },
     { maker: "Sega", name: "Genesis / Mega Drive", status: "optional",
-      pick: "RetroArch · Genesis Plus GX core", alts: "RetroArch PicoDrive",
+      pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RetroArch PicoDrive",
       files: ["`bios_MD.bin`"],
       where: RA, extra: "Startup ROM only; used when “System Boot ROM” is on." },
     { maker: "Sega", name: "Sega CD / Mega CD", status: "required",
-      pick: "RetroArch · Genesis Plus GX core", alts: "RetroArch PicoDrive (same files)",
+      pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RetroArch PicoDrive (same files)",
       files: ["`bios_CD_U.bin` (US)", "`bios_CD_E.bin` (Europe)", "`bios_CD_J.bin` (Japan)"],
       where: RA, extra: "You only need the ones for the regions of your games." },
     { maker: "Sega", name: "32X", status: "none",
-      pick: "RetroArch · PicoDrive core", alts: "" },
+      pick: "RetroArch · PicoDrive core `picodrive_libretro.dll`", alts: "" },
     { maker: "Sega", name: "Game Gear", status: "optional",
-      pick: "RetroArch · Genesis Plus GX core", alts: "RAMeka",
+      pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RAMeka",
       files: ["`bios.gg`"],
       where: RA, extra: "Only used when “System Boot ROM” is on." },
     { maker: "Sega", name: "Saturn", status: "required",
-      pick: "RetroArch · Beetle Saturn core", alts: "RetroArch Kronos or Yaba Sanshiro (their BIOS names differ; see their docs)",
+      pick: "RetroArch · Beetle Saturn core `mednafen_saturn_libretro.dll`", alts: "RetroArch Kronos or Yaba Sanshiro (their BIOS names differ; see their docs)",
       files: ["`mpr-17933.bin` (US and Europe)", "`sega_101.bin` (Japan)"],
       where: RA },
     { maker: "Sega", name: "Dreamcast", status: "optional",
-      pick: "RetroArch · Flycast core", alts: "",
+      pick: "RetroArch · Flycast core `flycast_libretro.dll`", alts: "",
       files: ["`dc_boot.bin`"],
       where: "A folder named <code>dc</code> inside " + RA,
       extra: "Flycast runs games without it." },
 
     { maker: "NEC", name: "PC Engine / TurboGrafx-16", status: "none",
-      pick: "RetroArch · Beetle PCE Fast core", alts: "" },
+      pick: "RetroArch · Beetle PCE Fast core `mednafen_pce_fast_libretro.dll`", alts: "" },
     { maker: "NEC", name: "PC Engine CD / TurboGrafx-CD", status: "required",
-      pick: "RetroArch · Beetle PCE Fast core", alts: "",
+      pick: "RetroArch · Beetle PCE Fast core `mednafen_pce_fast_libretro.dll`", alts: "",
       files: ["`syscard3.pce` (Super CD-ROM² System card v3)"],
       where: RA },
     { maker: "NEC", name: "PC-FX", status: "required",
-      pick: "RetroArch · Beetle PC-FX core", alts: "",
+      pick: "RetroArch · Beetle PC-FX core `mednafen_pcfx_libretro.dll`", alts: "",
       files: ["`pcfx.rom`"],
       where: RA },
     { maker: "NEC", name: "PC-8800", status: "optional", label: "Recommended",
-      pick: "RetroArch · QUASI88 core", alts: "RAQUASI88",
+      pick: "RetroArch · QUASI88 core `quasi88_libretro.dll`", alts: "RAQUASI88",
       files: ["`n88.rom`", "`n88_0.rom`, `n88_1.rom`, `n88_2.rom`, `n88_3.rom`", "`disk.rom` (for disk images)", "`n88n.rom` (PC-8000 mode)"],
       where: RA + ", or a <code>quasi88</code> folder inside it",
       extra: "Recommended rather than required: without them the core uses a stand-in BIOS, which some games don't work with." },
 
     { maker: "Atari", name: "Atari 2600", status: "none",
-      pick: "RetroArch · Stella core", alts: "" },
+      pick: "RetroArch · Stella core `stella_libretro.dll`", alts: "" },
     { maker: "Atari", name: "Atari 7800", status: "optional",
-      pick: "RetroArch · ProSystem core", alts: "",
+      pick: "RetroArch · ProSystem core `prosystem_libretro.dll`", alts: "",
       files: ["`7800 BIOS (U).rom`"],
       where: RA },
     { maker: "Atari", name: "Atari Lynx", status: "required",
-      pick: "RetroArch · Handy core", alts: "",
+      pick: "RetroArch · Handy core `handy_libretro.dll`", alts: "",
       files: ["`lynxboot.img`"],
       where: RA },
     { maker: "Atari", name: "Atari Jaguar", status: "none",
-      pick: "RetroArch · Virtual Jaguar core", alts: "",
+      pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "",
       bios: "None. The BIOS is built into the core." },
 
     { maker: "Other", name: "Arcade", status: "optional", label: "Neo Geo games only",
-      pick: "RetroArch · FinalBurn Neo core", alts: "",
+      pick: "RetroArch · FinalBurn Neo core `fbneo_libretro.dll`", alts: "",
       files: ["`neogeo.zip` (for Neo Geo games)"],
       where: "A folder named <code>fbneo</code> inside " + RA + " (the core's recommended place), or beside the game's own zip",
       extra: "Other arcade games run from their own romset zip." },
     { maker: "Other", name: "Neo Geo Pocket / Color", status: "none",
-      pick: "RetroArch · Beetle NeoPop core", alts: "" },
+      pick: "RetroArch · Beetle NeoPop core `mednafen_ngp_libretro.dll`", alts: "" },
     { maker: "Other", name: "WonderSwan / Color", status: "none",
-      pick: "RetroArch · Beetle Cygne core", alts: "" },
+      pick: "RetroArch · Beetle Cygne core `mednafen_wswan_libretro.dll`", alts: "" },
     { maker: "Other", name: "ColecoVision", status: "required",
-      pick: "RetroArch · Gearcoleco core", alts: "RAMeka",
+      pick: "RetroArch · Gearcoleco core `gearcoleco_libretro.dll`", alts: "RAMeka",
       files: ["`colecovision.rom`"],
       names: "Must be one of the names the core looks for: `colecovision.rom`, `coleco.rom` or `os7.u2`. " + CASE,
       where: RA },
     { maker: "Other", name: "MSX", status: "required",
-      pick: "RetroArch · blueMSX core", alts: "",
+      pick: "RetroArch · blueMSX core `bluemsx_libretro.dll`", alts: "",
       files: ["The `Databases` and `Machines` folders"],
       names: "Keep the folder names exactly as they come in the blueMSX download. " + CASE,
       where: RA,
       extra: "Easiest: RetroArch's Online Updater › Core System Files Downloader › blueMSX.zip puts them there for you." },
     { maker: "Other", name: "3DO", status: "required",
-      pick: "RetroArch · Opera core", alts: "",
+      pick: "RetroArch · Opera core `opera_libretro.dll`", alts: "",
       files: ["One 3DO BIOS, e.g. `panafz10.bin` (Panasonic FZ-10) or `panafz1.bin` (FZ-1)"],
       names: "Must be one of the ten names the core knows (its documentation lists them all), so a file named after a different model won't be found. " + CASE,
       where: RA, extra: "Some Japanese games also need a kanji font ROM." },
@@ -509,7 +560,7 @@ function detailFor(c) {
         dl.appendChild(el("dt", "", label));
         dl.appendChild(el("dd", "", html));
     }
-    row("Emulator", c.pick + (c.alts ? '<div class="alts">Also works: ' + c.alts + '</div>' : ""));
+    row("Emulator", code(c.pick) + (c.alts ? '<div class="alts">Also works: ' + c.alts + '</div>' : ""));
     var bios = '<span class="badge ' + c.status + '">' + (c.label || STATUS[c.status]) + '</span>';
     if (c.bios) bios += '<div>' + code(c.bios) + '</div>';
     if (c.files) {
@@ -537,10 +588,10 @@ function detailFor(c) {
         var tiles = el("div", "tiles");
         var slot = el("div");
         CONSOLES.filter(function (c) { return c.maker === maker; }).forEach(function (c) {
-            var b = el("button", "tile");
+            var b = el("button", "tile " + c.status);
             b.type = "button";
             b.setAttribute("aria-pressed", "false");
-            b.innerHTML = '<span class="dot ' + c.status + '"></span><span>' + c.name + '</span>';
+            b.innerHTML = '<span>' + c.name + '</span>';
             b.title = "BIOS: " + (c.label || STATUS[c.status]);
             b.addEventListener("click", function () {
                 if (open) {
