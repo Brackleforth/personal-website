@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emulator Launcher · Brackleforth</title>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-72LG7LHMTB"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-72LG7LHMTB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --page-bg: #ADD8E6;
+    --box-bg: #F1F1F1;
+    --title-bg: #6B6B6B;
+    --text: #111111;
+    --muted: #444444;
+    --link: #0057B8;
+    --link-hover: #003A7A;
+    --required: #B3261E;
+    --optional: #8A5A00;
+    --none: #2E7D32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: Calibri, Carlito, sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+p { margin: 0; }
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.back { font-size: 15px; }
+
+.box {
+    background: var(--box-bg);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.box h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 0.14em;
+}
+
+.title-box {
+    background: var(--title-bg);
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.title-box h1 {
+    margin: 0 0 8px;
+    font-size: 44px;
+    letter-spacing: 0.14em;
+    color: #000000;
+}
+
+.title-box p {
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.note { color: #555555; font-size: 14px; }
+.center { text-align: center; }
+
+/* Screenshot */
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shot a { display: block; }
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #000000;
+    cursor: zoom-in;
+}
+
+.shot figcaption { font-size: 14px; color: var(--muted); text-align: center; }
+
+/* Features + download */
+.features {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 6px 28px;
+}
+
+.download-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 2px solid #000000;
+    border-bottom: 1px solid #BDBDBD;
+}
+
+.download-row p:first-child { font-weight: 700; }
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #000000;
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.button:hover { background: #333333; color: #FFFFFF; }
+
+/* Console chart */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: 0;
+}
+
+.dot.required { background: var(--required); }
+.dot.optional { background: var(--optional); }
+.dot.none { background: var(--none); }
+
+.maker h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #000000;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 10px;
+    background: #FFFFFF;
+    border: 2px solid #BDBDBD;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tile:hover { border-color: #000000; }
+
+.tile[aria-pressed="true"] {
+    background: #000000;
+    border-color: #000000;
+    color: #FFFFFF;
+}
+
+.tile .dot { flex: none; margin: 0; }
+
+.tile:focus-visible, .button:focus-visible, a:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+}
+
+.detail {
+    margin-top: 10px;
+    padding: 16px 18px;
+    background: #FFFFFF;
+    border-left: 6px solid #000000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail h4 { margin: 0; font-size: 20px; }
+
+.detail dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+}
+
+.detail dt { font-weight: 700; }
+.detail dd { margin: 0; }
+
+.badge {
+    display: inline-block;
+    padding: 1px 8px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.badge.required { background: var(--required); }
+.badge.optional { background: var(--optional); }
+.badge.none { background: var(--none); }
+
+.files { margin: 4px 0 0; padding-left: 20px; }
+.files code, .detail code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    background: #EEEEEE;
+    padding: 0 3px;
+}
+
+.alts { font-size: 15px; color: var(--muted); }
+
+.hint { font-size: 15px; }
+
+@media (max-width: 600px) {
+    .title-box h1 { font-size: 30px; }
+    .box { padding: 24px 16px; }
+    .detail dl { grid-template-columns: 1fr; }
+    .detail dt { margin-top: 6px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+    <a class="back" href="index.html">← Back to Brackleforth dot com</a>
+
+    <header class="title-box">
+        <h1>EMULATOR LAUNCHER</h1>
+        <p>One window for your games, with RetroAchievements built in</p>
+    </header>
+
+    <section class="box" aria-labelledby="shot-title">
+        <h2 id="shot-title">SCREENSHOT</h2>
+        <figure class="shot">
+            <a href="emulator-launcher-screenshot.png" target="_blank" rel="noopener">
+                <img src="emulator-launcher-screenshot.png" width="1636" height="1066"
+                     alt="The Emulator Launcher's Home tab: recently played games on the left, Final Fantasy XII's description, box art and achievement progress on the right, a target achievement and the HARDCORE toggle at the top.">
+            </a>
+            <figcaption>The Home tab. Top right: the target achievement and the hardcore/casual toggle.
+                Right side: box art, achievement progress (gold for hardcore) and game details.
+                Click to view full size.</figcaption>
+        </figure>
+    </section>
+
+    <section class="box" aria-labelledby="about-title">
+        <h2 id="about-title">WHAT IT DOES</h2>
+        <ul class="features">
+            <li>Launches games in RetroArch, DuckStation, PCSX2, Dolphin, PPSSPP and RetroAchievements' own emulators</li>
+            <li>One button switches hardcore and casual mode in whichever emulator the game uses</li>
+            <li>Finds each game's RetroAchievements set, box art and description automatically</li>
+            <li>Achievement list with missable and progression tags, plus your own marks</li>
+            <li>Pick a target achievement to keep in view while you play</li>
+            <li>Smart groups, such as "Started, not mastered" sorted by Retro Ratio</li>
+            <li>Per-game guide pages that open when the game starts</li>
+            <li>Dolphin cheat codes on or off per game, without opening Dolphin</li>
+            <li>Works with a controller</li>
+        </ul>
+        <div class="download-row">
+            <div>
+                <p>Emulator Launcher</p>
+                <p class="note">Windows · needs Python 3 · Pillow recommended for box art (<code>pip install pillow</code>)</p>
+            </div>
+            <a class="button" href="emulator_launcher.zip" download>DOWNLOAD .ZIP</a>
+        </div>
+    </section>
+
+    <section class="box" id="consoles" aria-labelledby="consoles-title">
+        <h2 id="consoles-title">SUPPORTED CONSOLES</h2>
+        <p class="center">Click a console to see which emulator to use, and whether it needs a BIOS file.</p>
+        <div class="legend" aria-hidden="true">
+            <span><span class="dot required"></span>BIOS required</span>
+            <span><span class="dot optional"></span>BIOS optional or recommended</span>
+            <span><span class="dot none"></span>No BIOS needed</span>
+        </div>
+        <div id="chart"></div>
+        <p class="note">
+            The launcher doesn't include or download BIOS files. Dump them from a console you own.
+            "RetroArch's system folder" is set under RetroArch's Settings › Directory › System/BIOS;
+            a portable RetroArch uses the <code>system</code> folder beside <code>retroarch.exe</code>.
+            Each entry says whether the exact file name matters. Details checked
+            December 2026 against each emulator's documentation; cores change, so their own docs win
+            if they disagree.
+        </p>
+    </section>
+
+</main>
+
+<script>
+// Each console: maker group, name, BIOS status for the recommended emulator,
+// the pick, alternatives, the files and where they go.
+var RA = "RetroArch's system folder";
+var CASE = "Capital letters don't matter on Windows, but they do on Linux and macOS.";
+var EXACT = "Use the exact name shown. " + CASE;
+var CONSOLES = [
+    { maker: "Nintendo", name: "NES / Famicom", status: "none", label: "Disk System only",
+      pick: "RetroArch · Mesen core", alts: "RANes, RetroArch FCEUmm",
+      bios: "None for cartridges. Famicom Disk System games need `disksys.rom`.",
+      where: RA },
+    { maker: "Nintendo", name: "SNES / Super Famicom", status: "none",
+      pick: "RetroArch · Snes9x core", alts: "RASnes9x, RetroArch bsnes" },
+    { maker: "Nintendo", name: "Nintendo 64", status: "none",
+      pick: "RAP64", alts: "RetroArch Mupen64Plus-Next" },
+    { maker: "Nintendo", name: "Game Boy / Color", status: "optional",
+      pick: "RetroArch · Gambatte core", alts: "RAVBA, RetroArch mGBA",
+      files: ["`gb_bios.bin` (Game Boy)", "`gbc_bios.bin` (Game Boy Color)"],
+      where: RA, extra: "Only used when the core option “Use official bootloader” is on." },
+    { maker: "Nintendo", name: "Game Boy Advance", status: "optional",
+      pick: "RetroArch · mGBA core", alts: "RAVBA",
+      files: ["`gba_bios.bin`"],
+      where: RA, extra: "Only used when the core option “Use BIOS file if found” is on." },
+    { maker: "Nintendo", name: "Nintendo DS", status: "optional",
+      pick: "RetroArch · melonDS DS core", alts: "",
+      files: ["`bios7.bin`", "`bios9.bin`", "`firmware.bin`"],
+      where: RA + ", or a <code>melonDS DS</code> folder inside it (preferred)",
+      extra: "DSi mode needs four more files and isn't covered here." },
+    { maker: "Nintendo", name: "Virtual Boy", status: "none",
+      pick: "RetroArch · Beetle VB core", alts: "" },
+    { maker: "Nintendo", name: "GameCube", status: "optional",
+      pick: "Dolphin", alts: "",
+      files: ["`IPL.bin` (the same name for every region)"],
+      where: "Dolphin's user folder: <code>GC\\USA</code>, <code>GC\\EUR</code> or <code>GC\\JAP</code>, matching the console's region",
+      extra: "Adds the startup animation and the console's own fonts. Games run without it." },
+    { maker: "Nintendo", name: "Wii", status: "none",
+      pick: "Dolphin", alts: "" },
+
+    { maker: "Sony", name: "PlayStation", status: "required",
+      pick: "DuckStation", alts: "RetroArch Beetle PSX, RetroArch SwanStation",
+      files: ["`scph5501.bin` (US)", "`scph5500.bin` (Japan)", "`scph5502.bin` (Europe)"],
+      names: "Any name works in DuckStation: it recognizes a BIOS by its contents, so a dump named something else is fine. Beetle PSX in RetroArch needs exactly the names above.",
+      where: "DuckStation's <code>bios</code> folder (Settings › BIOS shows where it is). Put files directly in it, not in a subfolder.",
+      extra: "You only need the ones for the regions of your games. For Beetle PSX they go in " + RA + "." },
+    { maker: "Sony", name: "PlayStation 2", status: "required",
+      pick: "PCSX2", alts: "",
+      files: ["A PS2 BIOS dump from your console"],
+      names: "Any name works: PCSX2 lists every BIOS it finds in the folder, and you pick one.",
+      where: "<code>Documents\\PCSX2\\bios</code>, or a <code>bios</code> folder beside the .exe for a portable PCSX2",
+      extra: "Pick it afterwards in PCSX2's Settings › BIOS." },
+    { maker: "Sony", name: "PSP", status: "none",
+      pick: "PPSSPP", alts: "" },
+
+    { maker: "Sega", name: "SG-1000", status: "none",
+      pick: "RetroArch · Genesis Plus GX core", alts: "RAMeka" },
+    { maker: "Sega", name: "Master System", status: "optional",
+      pick: "RetroArch · Genesis Plus GX core", alts: "RAMeka",
+      files: ["`bios_U.sms` (US)", "`bios_E.sms` (Europe)", "`bios_J.sms` (Japan)"],
+      where: RA, extra: "Only used when the core option “System Boot ROM” is on." },
+    { maker: "Sega", name: "Genesis / Mega Drive", status: "optional",
+      pick: "RetroArch · Genesis Plus GX core", alts: "RetroArch PicoDrive",
+      files: ["`bios_MD.bin`"],
+      where: RA, extra: "Startup ROM only; used when “System Boot ROM” is on." },
+    { maker: "Sega", name: "Sega CD / Mega CD", status: "required",
+      pick: "RetroArch · Genesis Plus GX core", alts: "RetroArch PicoDrive (same files)",
+      files: ["`bios_CD_U.bin` (US)", "`bios_CD_E.bin` (Europe)", "`bios_CD_J.bin` (Japan)"],
+      where: RA, extra: "You only need the ones for the regions of your games." },
+    { maker: "Sega", name: "32X", status: "none",
+      pick: "RetroArch · PicoDrive core", alts: "" },
+    { maker: "Sega", name: "Game Gear", status: "optional",
+      pick: "RetroArch · Genesis Plus GX core", alts: "RAMeka",
+      files: ["`bios.gg`"],
+      where: RA, extra: "Only used when “System Boot ROM” is on." },
+    { maker: "Sega", name: "Saturn", status: "required",
+      pick: "RetroArch · Beetle Saturn core", alts: "RetroArch Kronos or Yaba Sanshiro (their BIOS names differ; see their docs)",
+      files: ["`mpr-17933.bin` (US and Europe)", "`sega_101.bin` (Japan)"],
+      where: RA },
+    { maker: "Sega", name: "Dreamcast", status: "optional",
+      pick: "RetroArch · Flycast core", alts: "",
+      files: ["`dc_boot.bin`"],
+      where: "A folder named <code>dc</code> inside " + RA,
+      extra: "Flycast runs games without it." },
+
+    { maker: "NEC", name: "PC Engine / TurboGrafx-16", status: "none",
+      pick: "RetroArch · Beetle PCE Fast core", alts: "" },
+    { maker: "NEC", name: "PC Engine CD / TurboGrafx-CD", status: "required",
+      pick: "RetroArch · Beetle PCE Fast core", alts: "",
+      files: ["`syscard3.pce` (Super CD-ROM² System card v3)"],
+      where: RA },
+    { maker: "NEC", name: "PC-FX", status: "required",
+      pick: "RetroArch · Beetle PC-FX core", alts: "",
+      files: ["`pcfx.rom`"],
+      where: RA },
+    { maker: "NEC", name: "PC-8800", status: "optional", label: "Recommended",
+      pick: "RetroArch · QUASI88 core", alts: "RAQUASI88",
+      files: ["`n88.rom`", "`n88_0.rom`, `n88_1.rom`, `n88_2.rom`, `n88_3.rom`", "`disk.rom` (for disk images)", "`n88n.rom` (PC-8000 mode)"],
+      where: RA + ", or a <code>quasi88</code> folder inside it",
+      extra: "Recommended rather than required: without them the core uses a stand-in BIOS, which some games don't work with." },
+
+    { maker: "Atari", name: "Atari 2600", status: "none",
+      pick: "RetroArch · Stella core", alts: "" },
+    { maker: "Atari", name: "Atari 7800", status: "optional",
+      pick: "RetroArch · ProSystem core", alts: "",
+      files: ["`7800 BIOS (U).rom`"],
+      where: RA },
+    { maker: "Atari", name: "Atari Lynx", status: "required",
+      pick: "RetroArch · Handy core", alts: "",
+      files: ["`lynxboot.img`"],
+      where: RA },
+    { maker: "Atari", name: "Atari Jaguar", status: "none",
+      pick: "RetroArch · Virtual Jaguar core", alts: "",
+      bios: "None. The BIOS is built into the core." },
+
+    { maker: "Other", name: "Arcade", status: "optional", label: "Neo Geo games only",
+      pick: "RetroArch · FinalBurn Neo core", alts: "",
+      files: ["`neogeo.zip` (for Neo Geo games)"],
+      where: "A folder named <code>fbneo</code> inside " + RA + " (the core's recommended place), or beside the game's own zip",
+      extra: "Other arcade games run from their own romset zip." },
+    { maker: "Other", name: "Neo Geo Pocket / Color", status: "none",
+      pick: "RetroArch · Beetle NeoPop core", alts: "" },
+    { maker: "Other", name: "WonderSwan / Color", status: "none",
+      pick: "RetroArch · Beetle Cygne core", alts: "" },
+    { maker: "Other", name: "ColecoVision", status: "required",
+      pick: "RetroArch · Gearcoleco core", alts: "RAMeka",
+      files: ["`colecovision.rom`"],
+      names: "Must be one of the names the core looks for: `colecovision.rom`, `coleco.rom` or `os7.u2`. " + CASE,
+      where: RA },
+    { maker: "Other", name: "MSX", status: "required",
+      pick: "RetroArch · blueMSX core", alts: "",
+      files: ["The `Databases` and `Machines` folders"],
+      names: "Keep the folder names exactly as they come in the blueMSX download. " + CASE,
+      where: RA,
+      extra: "Easiest: RetroArch's Online Updater › Core System Files Downloader › blueMSX.zip puts them there for you." },
+    { maker: "Other", name: "3DO", status: "required",
+      pick: "RetroArch · Opera core", alts: "",
+      files: ["One 3DO BIOS, e.g. `panafz10.bin` (Panasonic FZ-10) or `panafz1.bin` (FZ-1)"],
+      names: "Must be one of the ten names the core knows (its documentation lists them all), so a file named after a different model won't be found. " + CASE,
+      where: RA, extra: "Some Japanese games also need a kanji font ROM." },
+    { maker: "Other", name: "Apple II", status: "none",
+      pick: "RAppleWin", alts: "" }
+];
+
+var STATUS = {
+    required: "Required",
+    optional: "Optional",
+    none: "None needed"
+};
+
+function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+}
+
+// `name` in the data becomes <code>name</code>
+function code(text) {
+    return text.replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function detailFor(c) {
+    var box = el("div", "detail");
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", c.name + " details");
+    box.appendChild(el("h4", "", c.name));
+    var dl = el("dl");
+    function row(label, html) {
+        dl.appendChild(el("dt", "", label));
+        dl.appendChild(el("dd", "", html));
+    }
+    row("Emulator", c.pick + (c.alts ? '<div class="alts">Also works: ' + c.alts + '</div>' : ""));
+    var bios = '<span class="badge ' + c.status + '">' + (c.label || STATUS[c.status]) + '</span>';
+    if (c.bios) bios += '<div>' + code(c.bios) + '</div>';
+    if (c.files) {
+        bios += '<ul class="files">' + c.files.map(function (f) {
+            return "<li>" + code(f) + "</li>";
+        }).join("") + "</ul>";
+    }
+    row("BIOS", bios);
+    if (c.where && (c.files || c.bios)) row("Where", c.where);
+    if (c.files || /`/.test(c.bios || "")) row("File names", code(c.names || EXACT));
+    if (c.extra) row("Note", c.extra);
+    box.appendChild(dl);
+    return box;
+}
+
+(function build() {
+    var chart = document.getElementById("chart");
+    var makers = [];
+    CONSOLES.forEach(function (c) { if (makers.indexOf(c.maker) < 0) makers.push(c.maker); });
+    var open = null;
+
+    makers.forEach(function (maker) {
+        var group = el("div", "maker");
+        group.appendChild(el("h3", "", maker.toUpperCase()));
+        var tiles = el("div", "tiles");
+        var slot = el("div");
+        CONSOLES.filter(function (c) { return c.maker === maker; }).forEach(function (c) {
+            var b = el("button", "tile");
+            b.type = "button";
+            b.setAttribute("aria-pressed", "false");
+            b.innerHTML = '<span class="dot ' + c.status + '"></span><span>' + c.name + '</span>';
+            b.title = "BIOS: " + (c.label || STATUS[c.status]);
+            b.addEventListener("click", function () {
+                if (open) {
+                    open.button.setAttribute("aria-pressed", "false");
+                    open.slot.innerHTML = "";
+                }
+                if (open && open.button === b) { open = null; return; }
+                b.setAttribute("aria-pressed", "true");
+                slot.appendChild(detailFor(c));
+                open = { button: b, slot: slot };
+            });
+            tiles.appendChild(b);
+        });
+        group.appendChild(tiles);
+        group.appendChild(slot);
+        chart.appendChild(group);
+    });
+    chart.style.display = "flex";
+    chart.style.flexDirection = "column";
+    chart.style.gap = "22px";
+})();
+</script>
+</body>
+</html>
