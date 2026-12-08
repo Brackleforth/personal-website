@@ -381,7 +381,6 @@ p { margin: 0; }
         <div class="download-row">
             <div>
                 <p>Emulator Launcher</p>
-                <p class="note">Windows · needs Python 3 · Pillow recommended for box art (<code>pip install pillow</code>)</p>
             </div>
             <a class="button" href="emulator_launcher.zip" download>DOWNLOAD .ZIP</a>
         </div>
@@ -473,7 +472,7 @@ p { margin: 0; }
                     <li>From the website's <strong>Settings</strong> page, copy your <strong>Web API Key</strong> from the <strong>Keys</strong> section.</li>
                     <li>From the emulator launcher's folder, double-click <code>launcher.pyw</code> to start the emulator launcher.</li>
                     <li>From the <strong>Settings</strong> tab, enter your username and key in the <strong>RetroAchievements username</strong> and <strong>Web API key</strong> fields.</li>
-                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The emulator launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators signed in. Your password isn't saved.</li>
+                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The emulator launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators (including WinArcadia) signed in. Your password isn't saved.</li>
                     <li>From DuckStation, Dolphin, and PPSSPP, sign in through each emulator's own achievements settings.</li>
                 </ol>
             </li>
@@ -548,7 +547,7 @@ p { margin: 0; }
             <a class="hub-link" href="https://tasvideos.org/BizHawk" target="_blank" rel="noopener noreferrer">
                 <strong>BizHawk</strong><span>Many consoles in one program; RetroAchievements' pick for Jaguar CD</span></a>
             <a class="hub-link" href="https://retroachievements.org/downloads" target="_blank" rel="noopener noreferrer">
-                <strong>RetroAchievements emulators</strong><span>RAP64, RAVBA, RASnes9x, RANes, RAMeka, RAQUASI88, RAppleWin</span></a>
+                <strong>RetroAchievements emulators</strong><span>RAP64, RAVBA, RASnes9x, RANes, RAMeka, RAQUASI88, RAppleWin, WinArcadia</span></a>
         </div>
     </section>
 
@@ -560,6 +559,8 @@ p { margin: 0; }
 var RA = "RetroArch's system folder";
 var CASE = "Capital letters don't matter.";
 var EXACT = "Use the exact name shown. " + CASE;
+var ARCADIA = "WinArcadia is one of RetroAchievements' own emulators and loads <code>.bin</code> and <code>.tvc</code> games. If RetroArch doesn't show <code>.tvc</code> files for the AmiArcadia core, update its core info files: <strong>Online Updater</strong> › <strong>Update Core Info Files</strong>.";
+
 var CONSOLES = [
     { maker: "Nintendo", name: "NES / Famicom", status: "none",
       pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RANes, RetroArch FCEUmm" },
@@ -677,9 +678,8 @@ var CONSOLES = [
       pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "",
       bios: "None. The BIOS is built into the core." },
     { maker: "Atari", name: "Atari Jaguar CD", folders: "game", status: "none",
-      pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "BizHawk",
-      bios: "None. The Jaguar CD BIOS is built into the core.",
-      extra: "RetroAchievements' own list names BizHawk for Jaguar CD. If achievements don't load in RetroArch, use BizHawk." },
+      pick: "BizHawk", alts: "RetroArch Virtual Jaguar core <code>virtualjaguar_libretro.dll</code>",
+      extra: "BizHawk is the emulator RetroAchievements lists for Jaguar CD. RetroArch's Virtual Jaguar core can also load CD games, but RetroAchievements doesn't list it for them." },
 
     { maker: "SNK", name: "Neo Geo CD", folders: "game", status: "required",
       pick: "RetroArch · NeoCD core `neocd_libretro.dll`", alts: "RetroArch FinalBurn Neo (uses <code>neocdz.zip</code> and <code>neogeo.zip</code> instead)",
@@ -705,7 +705,7 @@ var CONSOLES = [
       where: "A folder named <code>fbneo</code> inside " + RA + " (the core's recommended place), or beside the game's own zip",
       extra: "Other arcade games run from their own romset zip." },
     { maker: "Other", name: "Arcadia 2001", status: "none",
-      pick: "RetroArch · AmiArcadia core `amiarcadia_libretro.dll`", alts: "WinArcadia" },
+      pick: "WinArcadia", alts: "RetroArch AmiArcadia core <code>amiarcadia_libretro.dll</code>", extra: ARCADIA },
     { maker: "Other", name: "Arduboy", status: "none",
       pick: "RetroArch · Arduous core `arduous_libretro.dll`", alts: "RetroArch Ardens (also runs Arduboy FX games)" },
     { maker: "Other", name: "ColecoVision", status: "required",
@@ -714,7 +714,7 @@ var CONSOLES = [
       names: "Must be one of the names the core looks for: `colecovision.rom`, `coleco.rom` or `os7.u2`. " + CASE,
       where: RA },
     { maker: "Other", name: "Elektor TV Games Computer", status: "none",
-      pick: "RetroArch · AmiArcadia core `amiarcadia_libretro.dll`", alts: "WinArcadia" },
+      pick: "WinArcadia", alts: "RetroArch AmiArcadia core <code>amiarcadia_libretro.dll</code>", extra: ARCADIA },
     { maker: "Other", name: "Fairchild Channel F", status: "required",
       pick: "RetroArch · FreeChaF core `freechaf_libretro.dll`", alts: "",
       files: ["`sl31253.bin` (required)", "`sl31254.bin` (required)", "`sl90025.bin` (optional; used instead of <code>sl31253.bin</code> if present)"],
@@ -724,7 +724,7 @@ var CONSOLES = [
       files: ["`exec.bin` (Executive ROM)", "`grom.bin` (Graphics ROM)"],
       where: RA },
     { maker: "Other", name: "Interton VC 4000", status: "none",
-      pick: "RetroArch · AmiArcadia core `amiarcadia_libretro.dll`", alts: "WinArcadia" },
+      pick: "WinArcadia", alts: "RetroArch AmiArcadia core <code>amiarcadia_libretro.dll</code>", extra: ARCADIA },
     { maker: "Other", name: "Magnavox Odyssey 2", status: "required",
       pick: "RetroArch · O2EM core `o2em_libretro.dll`", alts: "",
       files: ["`o2rom.bin`"],
