@@ -381,7 +381,6 @@ p { margin: 0; }
         <div class="download-row">
             <div>
                 <p>Emulator Launcher</p>
-                <p class="note">Windows · needs Python 3 · Pillow recommended for box art (<code>pip install pillow</code>)</p>
             </div>
             <a class="button" href="emulator_launcher.zip" download>DOWNLOAD .ZIP</a>
         </div>
@@ -443,33 +442,37 @@ p { margin: 0; }
     <section class="box" id="quickstart" aria-labelledby="quickstart-title">
         <h2 id="quickstart-title">QUICK START GUIDE</h2>
         <ol class="steps">
-            <li>Download the launcher, Python, and your emulators:
+            <li>Download the emulator launcher, Python, and your emulators:
                 <ol>
                     <li>From the top of this page, click <strong>DOWNLOAD .ZIP</strong>, then extract the zip to a folder of your choice.</li>
-                    <li>From <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>, download the latest Python 3 Windows installer.</li>
-                    <li>From the <a href="#emulators">Emulator Downloads</a> card below, download the emulators for your consoles. To see which emulator each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
+                    <li>If you need Python, download the latest Python 3 Windows installer from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>.</li>
+                    <li>If you need emulators, download the ones for your consoles from the <a href="#emulators">Emulator Downloads</a> card below. To see which emulator each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
                 </ol>
             </li>
-            <li>Install Python:
+            <li>Install and configure Python:
                 <ol>
                     <li>From the Python installer's first screen, select the <strong>Add python.exe to PATH</strong> checkbox, then click <strong>Install Now</strong>. The checkbox sets up the system variables Windows needs to find Python.</li>
-                    <li>From Command Prompt, enter <code>pip install pillow</code>. Python and everything the launcher needs are now installed.</li>
+                    <li>From Command Prompt, enter <code>pip install pillow</code>. Python and all prerequisite libraries are now installed.</li>
                 </ol>
             </li>
             <li>Download RetroArch cores:
                 <ol>
                     <li>From RetroArch, navigate to the <strong>Load Core</strong> menu, scroll to the bottom, and select <strong>Download a Core</strong>. RetroArch fetches the core list.</li>
-                    <li>From the core list, select each core you want. Downloaded cores are marked <code>[#]</code>. To see which core each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
-                    <li>From File Explorer, copy any BIOS files a console needs to the folder listed in its Supported Consoles entry.</li>
+                    <li>From the core list, select each core you want. Downloaded cores are marked with a green <code>[#]</code>. To see which core each console uses, see the <a href="#consoles">Supported Consoles</a> card.</li>
+                </ol>
+            </li>
+            <li>Add BIOS files:
+                <ol>
+                    <li>From File Explorer, copy any BIOS files a console needs to the folder listed in its <a href="#consoles">Supported Consoles</a> entry.</li>
                 </ol>
             </li>
             <li>Set up your RetroAchievements account:
                 <ol>
-                    <li>From <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>, create a free account.</li>
+                    <li>If you need a RetroAchievements account, create a free one from <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>.</li>
                     <li>From the website's <strong>Settings</strong> page, copy your <strong>Web API Key</strong> from the <strong>Keys</strong> section.</li>
-                    <li>From the launcher's folder, double-click <code>launcher.pyw</code> to start the launcher.</li>
+                    <li>From the emulator launcher's folder, double-click <code>launcher.pyw</code> to start the emulator launcher.</li>
                     <li>From the <strong>Settings</strong> tab, enter your username and key in the <strong>RetroAchievements username</strong> and <strong>Web API key</strong> fields.</li>
-                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators signed in. Your password isn't saved.</li>
+                    <li>From the <strong>Emulator sign-in</strong> row, click <strong>Sign in…</strong>, then enter your RetroAchievements password. The emulator launcher keeps RetroArch, PCSX2, BizHawk, and the RetroAchievements emulators (including WinArcadia) signed in. Your password isn't saved.</li>
                     <li>From DuckStation, Dolphin, and PPSSPP, sign in through each emulator's own achievements settings.</li>
                 </ol>
             </li>
@@ -483,8 +486,8 @@ p { margin: 0; }
                             <li>Not needed: cartridge consoles, PlayStation 2, GameCube, Wii, PSP, and arcade, where each game is one file.</li>
                         </ul>
                         These consoles are also marked SUBFOLDERS in the <a href="#consoles">Supported Consoles</a> card.</li>
-                    <li>From the launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
-                    <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
+                    <li>From the emulator launcher's <strong>Settings</strong> tab, click <strong>Add…</strong> in the <strong>Systems</strong> box. Enter a name in the <strong>Name</strong> field, click <strong>Browse…</strong> to choose the console's game folder, and leave <strong>Search subfolders too</strong> selected if the games are in subfolders.</li>
+                    <li>From the <strong>Emulator</strong> section, click <strong>Browse…</strong> to choose the emulator's <code>.exe</code>. The emulator launcher detects the emulator and finds its settings file. For RetroArch, also choose a core from the <strong>Core</strong> list. Click <strong>OK</strong>, and repeat for each console.</li>
                     <li>From the <strong>Settings</strong> tab, click <strong>Check for updates</strong> and wait for it to finish. Your games now appear in the <strong>Systems</strong> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
                 </ol>
             </li>
@@ -494,13 +497,14 @@ p { margin: 0; }
                     <li>For PCSX2, see <a href="https://pcsx2.net/docs/post/controllers" target="_blank" rel="noopener noreferrer">Controllers</a>.</li>
                     <li>For Dolphin, see <a href="https://dolphin-emu.org/docs/guides/configuring-controllers/" target="_blank" rel="noopener noreferrer">Configuring Controllers</a>.</li>
                     <li>For PPSSPP, see <a href="https://www.ppsspp.org/docs/settings/controls" target="_blank" rel="noopener noreferrer">Control settings</a>.</li>
-                    <li>From DuckStation, open <strong>Settings</strong> › <strong>Controllers</strong>. From BizHawk, open <strong>Config</strong> › <strong>Controllers</strong>.</li>
-                    <li>The launcher itself works with an Xbox-style controller; no setup is needed.</li>
+                    <li>From DuckStation, open <strong>Settings</strong> › <strong>Controllers</strong>.</li>
+                    <li>From BizHawk, open <strong>Config</strong> › <strong>Controllers</strong>.</li>
+                    <li>The emulator launcher itself works with an Xbox-style controller; no setup is needed.</li>
                 </ol>
             </li>
             <li>Play:
                 <ol>
-                    <li>From the launcher, click the <strong>Systems</strong> tab, then click a system card.</li>
+                    <li>From the emulator launcher, click the <strong>Systems</strong> tab, then click a system card.</li>
                     <li>From the game list, select a game.</li>
                     <li>From the top of the window, set the toggle to <strong>HARDCORE</strong> or <strong>CASUAL</strong>, then click <strong>LAUNCH</strong>.</li>
                 </ol>
@@ -543,7 +547,7 @@ p { margin: 0; }
             <a class="hub-link" href="https://tasvideos.org/BizHawk" target="_blank" rel="noopener noreferrer">
                 <strong>BizHawk</strong><span>Many consoles in one program; RetroAchievements' pick for Jaguar CD</span></a>
             <a class="hub-link" href="https://retroachievements.org/downloads" target="_blank" rel="noopener noreferrer">
-                <strong>RetroAchievements emulators</strong><span>RAP64, RAVBA, RASnes9x, RANes, RAMeka, RAQUASI88, RAppleWin</span></a>
+                <strong>RetroAchievements emulators</strong><span>RAP64, RAVBA, RASnes9x, RANes, RAMeka, RAQUASI88, RAppleWin, WinArcadia</span></a>
         </div>
     </section>
 
@@ -555,6 +559,8 @@ p { margin: 0; }
 var RA = "RetroArch's system folder";
 var CASE = "Capital letters don't matter.";
 var EXACT = "Use the exact name shown. " + CASE;
+var ARCADIA = "WinArcadia is one of RetroAchievements' own emulators. RetroArch's AmiArcadia core is still in development and isn't an officially supported core, so it isn't recommended yet.";
+
 var CONSOLES = [
     { maker: "Nintendo", name: "NES / Famicom", status: "none",
       pick: "RetroArch · Mesen core `mesen_libretro.dll`", alts: "RANes, RetroArch FCEUmm" },
@@ -672,9 +678,8 @@ var CONSOLES = [
       pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "",
       bios: "None. The BIOS is built into the core." },
     { maker: "Atari", name: "Atari Jaguar CD", folders: "game", status: "none",
-      pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "BizHawk",
-      bios: "None. The Jaguar CD BIOS is built into the core.",
-      extra: "RetroAchievements' own list names BizHawk for Jaguar CD. If achievements don't load in RetroArch, use BizHawk." },
+      pick: "BizHawk", alts: "RetroArch Virtual Jaguar core <code>virtualjaguar_libretro.dll</code>",
+      extra: "BizHawk is the emulator RetroAchievements lists for Jaguar CD. RetroArch's Virtual Jaguar core can also load CD games, but RetroAchievements doesn't list it for them." },
 
     { maker: "SNK", name: "Neo Geo CD", folders: "game", status: "required",
       pick: "RetroArch · NeoCD core `neocd_libretro.dll`", alts: "RetroArch FinalBurn Neo (uses <code>neocdz.zip</code> and <code>neogeo.zip</code> instead)",
@@ -700,7 +705,7 @@ var CONSOLES = [
       where: "A folder named <code>fbneo</code> inside " + RA + " (the core's recommended place), or beside the game's own zip",
       extra: "Other arcade games run from their own romset zip." },
     { maker: "Other", name: "Arcadia 2001", status: "none",
-      pick: "RetroArch · AmiArcadia core `amiarcadia_libretro.dll`", alts: "WinArcadia" },
+      pick: "WinArcadia", alts: "", extra: ARCADIA },
     { maker: "Other", name: "Arduboy", status: "none",
       pick: "RetroArch · Arduous core `arduous_libretro.dll`", alts: "RetroArch Ardens (also runs Arduboy FX games)" },
     { maker: "Other", name: "ColecoVision", status: "required",
@@ -709,7 +714,7 @@ var CONSOLES = [
       names: "Must be one of the names the core looks for: `colecovision.rom`, `coleco.rom` or `os7.u2`. " + CASE,
       where: RA },
     { maker: "Other", name: "Elektor TV Games Computer", status: "none",
-      pick: "RetroArch · AmiArcadia core `amiarcadia_libretro.dll`", alts: "WinArcadia" },
+      pick: "WinArcadia", alts: "", extra: ARCADIA },
     { maker: "Other", name: "Fairchild Channel F", status: "required",
       pick: "RetroArch · FreeChaF core `freechaf_libretro.dll`", alts: "",
       files: ["`sl31253.bin` (required)", "`sl31254.bin` (required)", "`sl90025.bin` (optional; used instead of <code>sl31253.bin</code> if present)"],
@@ -719,7 +724,7 @@ var CONSOLES = [
       files: ["`exec.bin` (Executive ROM)", "`grom.bin` (Graphics ROM)"],
       where: RA },
     { maker: "Other", name: "Interton VC 4000", status: "none",
-      pick: "RetroArch · AmiArcadia core `amiarcadia_libretro.dll`", alts: "WinArcadia" },
+      pick: "WinArcadia", alts: "", extra: ARCADIA },
     { maker: "Other", name: "Magnavox Odyssey 2", status: "required",
       pick: "RetroArch · O2EM core `o2em_libretro.dll`", alts: "",
       files: ["`o2rom.bin`"],
