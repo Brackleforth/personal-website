@@ -173,6 +173,12 @@ p { margin: 0; }
     gap: 4px;
 }
 
+.steps ul.sub {
+    margin: 4px 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
 .steps code {
     font-family: Consolas, "Courier New", monospace;
     font-size: 15px;
@@ -285,6 +291,17 @@ p { margin: 0; }
 .tile.none::before { background: var(--none); }
 
 .tile:hover { border-color: #000000; }
+
+.tile .tag {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.tile[aria-pressed="true"] .tag { color: #CCCCCC; }
 
 .tile[aria-pressed="true"] {
     background: #000000;
@@ -459,7 +476,14 @@ p { margin: 0; }
             </li>
             <li><strong>Add your game folders.</strong>
                 <ol>
-                    <li>Keep your games in one folder per console. Keep arcade games as <code>.zip</code> files; don't extract them. For disc-based consoles such as PlayStation, use one subfolder per game, so each game's <code>.bin</code> and <code>.cue</code> files stay together.</li>
+                    <li>Keep your games in one folder per console. Keep arcade games as <code>.zip</code> files; don't extract them.</li>
+                    <li>Inside the console's folder, use one subfolder per game where a game is several files:
+                        <ul class="sub">
+                            <li><strong>Needed:</strong> PlayStation, Sega CD, Saturn, Dreamcast, PC Engine CD, Neo Geo CD, PC-FX, Jaguar CD, 3DO and ScummVM. Their games are a <code>.cue</code> or <code>.gdi</code> file plus track files, or a folder of data files. A game converted to a single <code>.chd</code> file doesn't need one.</li>
+                            <li><strong>Recommended:</strong> Apple II, PC-8000/8800, Amstrad CPC and MSX, so the disks of multi-disk games stay together.</li>
+                            <li><strong>Not needed:</strong> cartridge consoles, PlayStation 2, GameCube, Wii, PSP and arcade, where each game is one file.</li>
+                        </ul>
+                        These consoles are also marked SUBFOLDERS in <a href="#consoles">Supported Consoles</a>.</li>
                     <li>In the launcher's <em>Settings</em> tab, under <em>Systems</em>, select <em>Add…</em>. Enter a name, browse to the console's game folder, and leave <em>Search subfolders too</em> checked if the games are in subfolders.</li>
                     <li>Browse to the emulator's <code>.exe</code>. The launcher recognizes the emulator and finds its settings file. For RetroArch, also choose the core. Select <em>OK</em>, and repeat for each console.</li>
                     <li>Select <em>Check for updates</em> and wait for it to finish. Your games now appear in the <em>Systems</em> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
@@ -492,6 +516,7 @@ p { margin: 0; }
             <span><span class="band optional"></span>BIOS optional or recommended</span>
             <span><span class="band required"></span>BIOS required</span>
         </div>
+        <p class="note center">Consoles marked SUBFOLDERS need one subfolder per game in their game folder.</p>
         <div id="chart"></div>
         <p class="note">
             The launcher doesn't include or download BIOS files. Dump them from a console you own.
@@ -572,7 +597,7 @@ var CONSOLES = [
     { maker: "Nintendo", name: "Wii", status: "none",
       pick: "Dolphin", alts: "" },
 
-    { maker: "Sony", name: "PlayStation", status: "required",
+    { maker: "Sony", name: "PlayStation", folders: "game", status: "required",
       pick: "DuckStation", alts: "RetroArch Beetle PSX, RetroArch SwanStation",
       files: ["`scph5501.bin` (US)", "`scph5500.bin` (Japan)", "`scph5502.bin` (Europe)"],
       names: "Any name works in DuckStation: it recognizes a BIOS by its contents, so a dump named something else is fine. Beetle PSX in RetroArch needs exactly the names above.",
@@ -597,7 +622,7 @@ var CONSOLES = [
       pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RetroArch PicoDrive",
       files: ["`bios_MD.bin`"],
       where: RA, extra: "Startup ROM only; used when “System Boot ROM” is on." },
-    { maker: "Sega", name: "Sega CD / Mega CD", status: "required",
+    { maker: "Sega", name: "Sega CD / Mega CD", folders: "game", status: "required",
       pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RetroArch PicoDrive (same files)",
       files: ["`bios_CD_U.bin` (US)", "`bios_CD_E.bin` (Europe)", "`bios_CD_J.bin` (Japan)"],
       where: RA, extra: "You only need the ones for the regions of your games." },
@@ -607,11 +632,11 @@ var CONSOLES = [
       pick: "RetroArch · Genesis Plus GX core `genesis_plus_gx_libretro.dll`", alts: "RAMeka",
       files: ["`bios.gg`"],
       where: RA, extra: "Only used when “System Boot ROM” is on." },
-    { maker: "Sega", name: "Saturn", status: "required",
+    { maker: "Sega", name: "Saturn", folders: "game", status: "required",
       pick: "RetroArch · Beetle Saturn core `mednafen_saturn_libretro.dll`", alts: "RetroArch Kronos or Yaba Sanshiro (their BIOS names differ; see their docs)",
       files: ["`mpr-17933.bin` (US and Europe)", "`sega_101.bin` (Japan)"],
       where: RA },
-    { maker: "Sega", name: "Dreamcast", status: "optional",
+    { maker: "Sega", name: "Dreamcast", folders: "game", status: "optional",
       pick: "RetroArch · Flycast core `flycast_libretro.dll`", alts: "",
       files: ["`dc_boot.bin`"],
       where: "A folder named <code>dc</code> inside " + RA,
@@ -619,15 +644,15 @@ var CONSOLES = [
 
     { maker: "NEC", name: "PC Engine / TurboGrafx-16", status: "none",
       pick: "RetroArch · Beetle PCE Fast core `mednafen_pce_fast_libretro.dll`", alts: "" },
-    { maker: "NEC", name: "PC Engine CD / TurboGrafx-CD", status: "required",
+    { maker: "NEC", name: "PC Engine CD / TurboGrafx-CD", folders: "game", status: "required",
       pick: "RetroArch · Beetle PCE Fast core `mednafen_pce_fast_libretro.dll`", alts: "",
       files: ["`syscard3.pce` (Super CD-ROM² System card v3)"],
       where: RA },
-    { maker: "NEC", name: "PC-FX", status: "required",
+    { maker: "NEC", name: "PC-FX", folders: "game", status: "required",
       pick: "RetroArch · Beetle PC-FX core `mednafen_pcfx_libretro.dll`", alts: "",
       files: ["`pcfx.rom`"],
       where: RA },
-    { maker: "NEC", name: "PC-8000 / 8800", status: "optional", label: "Recommended",
+    { maker: "NEC", name: "PC-8000 / 8800", folders: "disks", status: "optional", label: "Recommended",
       pick: "RetroArch · QUASI88 core `quasi88_libretro.dll`", alts: "RAQUASI88",
       files: ["`n88.rom`", "`n88_0.rom`, `n88_1.rom`, `n88_2.rom`, `n88_3.rom`", "`disk.rom` (for disk images)", "`n88n.rom` (PC-8000 mode)"],
       where: RA + ", or a <code>quasi88</code> folder inside it",
@@ -646,12 +671,12 @@ var CONSOLES = [
     { maker: "Atari", name: "Atari Jaguar", status: "none",
       pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "",
       bios: "None. The BIOS is built into the core." },
-    { maker: "Atari", name: "Atari Jaguar CD", status: "none",
+    { maker: "Atari", name: "Atari Jaguar CD", folders: "game", status: "none",
       pick: "RetroArch · Virtual Jaguar core `virtualjaguar_libretro.dll`", alts: "BizHawk",
       bios: "None. The Jaguar CD BIOS is built into the core.",
       extra: "RetroAchievements' own list names BizHawk for Jaguar CD. If achievements don't load in RetroArch, use BizHawk." },
 
-    { maker: "SNK", name: "Neo Geo CD", status: "required",
+    { maker: "SNK", name: "Neo Geo CD", folders: "game", status: "required",
       pick: "RetroArch · NeoCD core `neocd_libretro.dll`", alts: "RetroArch FinalBurn Neo (uses <code>neocdz.zip</code> and <code>neogeo.zip</code> instead)",
       files: ["One Neo Geo CD BIOS, e.g. `neocd_f.rom` (front loader), `neocd_t.rom` (top loader) or `neocd_z.rom` (CDZ)"],
       names: "Any name works: the core recognizes a BIOS by its contents.",
@@ -660,14 +685,14 @@ var CONSOLES = [
     { maker: "SNK", name: "Neo Geo Pocket / Color", status: "none",
       pick: "RetroArch · Beetle NeoPop core `mednafen_ngp_libretro.dll`", alts: "" },
 
-    { maker: "Other", name: "3DO", status: "required",
+    { maker: "Other", name: "3DO", folders: "game", status: "required",
       pick: "RetroArch · Opera core `opera_libretro.dll`", alts: "",
       files: ["One 3DO BIOS, e.g. `panafz10.bin` (Panasonic FZ-10) or `panafz1.bin` (FZ-1)"],
       names: "Must be one of the ten names the core knows (its documentation lists them all), so a file named after a different model won't be found. " + CASE,
       where: RA, extra: "Some Japanese games also need a kanji font ROM." },
-    { maker: "Other", name: "Amstrad CPC", status: "none",
+    { maker: "Other", name: "Amstrad CPC", folders: "disks", status: "none",
       pick: "RetroArch · Caprice32 core `cap32_libretro.dll`", alts: "" },
-    { maker: "Other", name: "Apple II", status: "none",
+    { maker: "Other", name: "Apple II", folders: "disks", status: "none",
       pick: "RAppleWin", alts: "" },
     { maker: "Other", name: "Arcade", status: "optional", label: "Neo Geo games only",
       pick: "RetroArch · FinalBurn Neo core `fbneo_libretro.dll`", alts: "",
@@ -701,7 +726,7 @@ var CONSOLES = [
       where: RA },
     { maker: "Other", name: "Mega Duck", status: "none",
       pick: "RetroArch · SameDuck core `sameduck_libretro.dll`", alts: "" },
-    { maker: "Other", name: "MSX", status: "required",
+    { maker: "Other", name: "MSX", folders: "disks", status: "required",
       pick: "RetroArch · blueMSX core `bluemsx_libretro.dll`", alts: "",
       files: ["The `Databases` and `Machines` folders"],
       names: "Keep the folder names exactly as they come in the blueMSX download. " + CASE,
@@ -718,6 +743,11 @@ var CONSOLES = [
     { maker: "Other", name: "WonderSwan / Color", status: "none",
       pick: "RetroArch · Beetle Cygne core `mednafen_wswan_libretro.dll`", alts: "" }
 ];
+
+var FOLDERS = {
+    game: "Use one subfolder per game: each game is several files (a <code>.cue</code> or <code>.gdi</code> plus its tracks). A game converted to a single <code>.chd</code> file doesn't need one.",
+    disks: "Recommended: one subfolder per game, so the disks of multi-disk games stay together."
+};
 
 var STATUS = {
     required: "Required",
@@ -758,6 +788,7 @@ function detailFor(c) {
     row("BIOS", bios);
     if (c.where && (c.files || c.bios)) row("Where", c.where);
     if (c.files || /`/.test(c.bios || "")) row("File names", code(c.names || EXACT));
+    if (c.folders) row("Game folders", FOLDERS[c.folders]);
     if (c.extra) row("Note", c.extra);
     box.appendChild(dl);
     return box;
@@ -778,7 +809,9 @@ function detailFor(c) {
             var b = el("button", "tile " + c.status);
             b.type = "button";
             b.setAttribute("aria-pressed", "false");
-            b.innerHTML = '<span>' + c.name + '</span>';
+            b.innerHTML = '<span>' + c.name +
+                (c.folders ? '<span class="tag">' + (c.folders === "game" ? "SUBFOLDERS" : "SUBFOLDERS RECOMMENDED") + '</span>' : '') +
+                '</span>';
             b.title = "BIOS: " + (c.label || STATUS[c.status]);
             b.addEventListener("click", function () {
                 if (open) {
