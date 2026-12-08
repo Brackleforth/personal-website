@@ -114,6 +114,18 @@ p { margin: 0; }
 }
 
 
+.highlights {
+    margin: 0 auto;
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 4px 40px;
+}
+
+@media (max-width: 600px) {
+    .highlights { grid-template-columns: 1fr; }
+}
+
 /* Features, one section per tab of the program */
 .tabs-grid {
     display: grid;
@@ -399,13 +411,18 @@ p { margin: 0; }
     <section class="box" aria-labelledby="about-title">
         <h2 id="about-title">FEATURES</h2>
         <p class="center"><strong>Global Hardcore/Casual toggle:</strong> one switch sets the mode in every supported emulator before each launch.</p>
+        <ul class="highlights">
+            <li>Target achievement, always in view</li>
+            <li>Automatic RetroAchievements matching, box art and descriptions</li>
+            <li>Smart groups based on achievement progress</li>
+            <li>Automatic emulator sign-in</li>
+        </ul>
         <div class="tabs-grid">
             <div class="tab-section">
                 <h3>HOME</h3>
                 <ul>
                     <li>Recently played list</li>
                     <li>One-time, daily and weekly reminders</li>
-                    <li>Target achievement, always in view</li>
                     <li>Achievement list with missable, progression and win-condition tags</li>
                 </ul>
             </div>
@@ -413,7 +430,6 @@ p { margin: 0; }
                 <h3>SYSTEMS</h3>
                 <ul>
                     <li>System cards for RetroArch cores and standalone emulators</li>
-                    <li>Automatic RetroAchievements matching, box art and descriptions</li>
                     <li>Manual linking for unmatched games</li>
                     <li>Per-game guide pages and Dolphin cheat codes</li>
                 </ul>
@@ -422,7 +438,6 @@ p { margin: 0; }
                 <h3>GROUPS</h3>
                 <ul>
                     <li>Custom game collections</li>
-                    <li>Smart groups based on achievement progress</li>
                     <li>System and title filters</li>
                     <li>Retro Ratio sorting</li>
                 </ul>
@@ -432,7 +447,6 @@ p { margin: 0; }
                 <ul>
                     <li>System and emulator setup</li>
                     <li>RetroAchievements account and API key</li>
-                    <li>Automatic emulator sign-in</li>
                     <li>Display and launch options</li>
                 </ul>
             </div>
