@@ -27,9 +27,9 @@
     --muted: #444444;
     --link: #0057B8;
     --link-hover: #003A7A;
-    --required: #B3261E;
-    --optional: #8A5A00;
-    --none: #2E7D32;
+    --required: #1F4E9C;   /* dark blue: needs a BIOS */
+    --optional: #8EBBEB;   /* light blue: can use one */
+    --none: #2E7D32;       /* green: nothing needed */
 }
 
 * { box-sizing: border-box; }
@@ -208,7 +208,8 @@ p { margin: 0; }
     padding: 8px 10px;
     background: #FFFFFF;
     border: 2px solid #BDBDBD;
-    border-left-width: 10px;
+    padding-left: 20px;
+    position: relative;
     color: var(--text);
     font-family: inherit;
     font-size: 15px;
@@ -216,17 +217,25 @@ p { margin: 0; }
     cursor: pointer;
 }
 
-.tile.required { border-left-color: var(--required); }
-.tile.optional { border-left-color: var(--optional); }
-.tile.none { border-left-color: var(--none); }
+/* The status band: a plain rectangle along the left edge, inside the border */
+.tile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+}
 
-.tile:hover { border-top-color: #000000; border-right-color: #000000; border-bottom-color: #000000; }
+.tile.required::before { background: var(--required); }
+.tile.optional::before { background: var(--optional); }
+.tile.none::before { background: var(--none); }
+
+.tile:hover { border-color: #000000; }
 
 .tile[aria-pressed="true"] {
     background: #000000;
-    border-top-color: #000000;
-    border-right-color: #000000;
-    border-bottom-color: #000000;
+    border-color: #000000;
     color: #FFFFFF;
 }
 
@@ -267,7 +276,7 @@ p { margin: 0; }
 }
 
 .badge.required { background: var(--required); }
-.badge.optional { background: var(--optional); }
+.badge.optional { background: var(--optional); color: #0B2545; }
 .badge.none { background: var(--none); }
 
 .files { margin: 4px 0 0; padding-left: 20px; }
