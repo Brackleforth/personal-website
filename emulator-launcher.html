@@ -150,6 +150,36 @@ p { margin: 0; }
 
 .download-row p:first-child { font-weight: 700; }
 
+.small-card { padding: 16px 24px; }
+.small-card .download-row { border: 0; padding: 0; }
+
+/* Quick start guide */
+.steps {
+    margin: 0;
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.steps > li::marker { font-weight: 700; }
+
+.steps ol {
+    margin: 6px 0 0;
+    padding-left: 22px;
+    list-style: lower-alpha;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.steps code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    background: #EEEEEE;
+    padding: 0 3px;
+}
+
 .button {
     display: inline-block;
     padding: 10px 18px;
@@ -332,6 +362,16 @@ p { margin: 0; }
         <h1>EMULATOR LAUNCHER</h1>
     </header>
 
+    <section class="box small-card" id="download" aria-label="Download">
+        <div class="download-row">
+            <div>
+                <p>Emulator Launcher</p>
+                <p class="note">Windows · needs Python 3 · Pillow recommended for box art (<code>pip install pillow</code>)</p>
+            </div>
+            <a class="button" href="emulator_launcher.zip" download>DOWNLOAD .ZIP</a>
+        </div>
+    </section>
+
     <section class="box" aria-labelledby="shot-title">
         <h2 id="shot-title">SCREENSHOT</h2>
         <figure class="shot">
@@ -383,13 +423,83 @@ p { margin: 0; }
                 </ul>
             </div>
         </div>
-        <div class="download-row">
-            <div>
-                <p>Emulator Launcher</p>
-                <p class="note">Windows · needs Python 3 · Pillow recommended for box art (<code>pip install pillow</code>)</p>
-            </div>
-            <a class="button" href="emulator_launcher.zip" download>DOWNLOAD .ZIP</a>
+    </section>
+
+    <section class="box" id="quickstart" aria-labelledby="quickstart-title">
+        <h2 id="quickstart-title">QUICK START GUIDE</h2>
+        <ol class="steps">
+            <li><strong>Download the launcher, Python and your emulators.</strong>
+                <ol>
+                    <li>For the Emulator Launcher, use <a href="#download">DOWNLOAD .ZIP</a> at the top of this page, and extract it to a folder of your choice.</li>
+                    <li>For Python, download the latest Python 3 Windows installer from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">python.org</a>.</li>
+                    <li>For emulators, download the ones for your consoles from <a href="#emulators">Emulator Downloads</a> below. <a href="#consoles">Supported Consoles</a> shows which emulator each console uses.</li>
+                </ol>
+            </li>
+            <li><strong>Install Python.</strong>
+                <ol>
+                    <li>Run the Python installer. On its first screen, check <em>Add python.exe to PATH</em>, then select <em>Install Now</em>. The checkbox sets up the system variables Windows needs to find Python.</li>
+                    <li>Open Command Prompt and enter <code>pip install pillow</code>. Python and everything the launcher needs are now installed.</li>
+                </ol>
+            </li>
+            <li><strong>Download RetroArch cores.</strong>
+                <ol>
+                    <li>In RetroArch, go to <em>Load Core</em>, scroll to the bottom, and select <em>Download a Core</em>. RetroArch fetches the core list.</li>
+                    <li>Select each core you want. Downloaded cores are marked <code>[#]</code>. For the core to use for each console, see <a href="#consoles">Supported Consoles</a> below.</li>
+                    <li>If a console needs a BIOS, put its files where its Supported Consoles entry says.</li>
+                </ol>
+            </li>
+            <li><strong>Set up your RetroAchievements account.</strong>
+                <ol>
+                    <li>Create a free account at <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a>.</li>
+                    <li>On the website, open <em>Settings</em> and copy your <em>Web API Key</em> from the Keys section.</li>
+                    <li>Start the launcher by double-clicking <code>launcher.pyw</code>. In the <em>Settings</em> tab, enter your username and Web API key.</li>
+                    <li>Under <em>Emulator sign-in</em>, select <em>Sign in…</em> and enter your RetroAchievements password. The launcher keeps RetroArch, PCSX2, BizHawk and the RetroAchievements emulators signed in for you; your password isn't saved.</li>
+                    <li>Sign in to DuckStation, Dolphin and PPSSPP from their own achievements settings.</li>
+                </ol>
+            </li>
+            <li><strong>Add your game folders.</strong>
+                <ol>
+                    <li>Keep your games in one folder per console. Keep arcade games as <code>.zip</code> files; don't extract them. For disc-based consoles such as PlayStation, use one subfolder per game, so each game's <code>.bin</code> and <code>.cue</code> files stay together.</li>
+                    <li>In the launcher's <em>Settings</em> tab, under <em>Systems</em>, select <em>Add…</em>. Enter a name, browse to the console's game folder, and leave <em>Search subfolders too</em> checked if the games are in subfolders.</li>
+                    <li>Browse to the emulator's <code>.exe</code>. The launcher recognizes the emulator and finds its settings file. For RetroArch, also choose the core. Select <em>OK</em>, and repeat for each console.</li>
+                    <li>Select <em>Check for updates</em> and wait for it to finish. Your games now appear in the <em>Systems</em> tab, matched to their RetroAchievements sets with box art and descriptions.</li>
+                </ol>
+            </li>
+            <li><strong>If you use a controller, set it up in each emulator.</strong>
+                <ol>
+                    <li>RetroArch: see <a href="https://docs.libretro.com/guides/input-and-controls/" target="_blank" rel="noopener noreferrer">Input and Controls</a>.</li>
+                    <li>PCSX2: see <a href="https://pcsx2.net/docs/post/controllers" target="_blank" rel="noopener noreferrer">Controllers</a>.</li>
+                    <li>Dolphin: see <a href="https://dolphin-emu.org/docs/guides/configuring-controllers/" target="_blank" rel="noopener noreferrer">Configuring Controllers</a>.</li>
+                    <li>PPSSPP: see <a href="https://www.ppsspp.org/docs/settings/controls" target="_blank" rel="noopener noreferrer">Control settings</a>.</li>
+                    <li>DuckStation and BizHawk: use <em>Settings › Controllers</em> and <em>Config › Controllers</em>.</li>
+                    <li>The launcher itself works with an Xbox-style controller with no setup.</li>
+                </ol>
+            </li>
+            <li><strong>Play.</strong>
+                <ol>
+                    <li>In the launcher, open the <em>Systems</em> tab and select a system card.</li>
+                    <li>Select a game in the list, choose HARDCORE or CASUAL at the top, then select <em>LAUNCH</em>.</li>
+                </ol>
+            </li>
+        </ol>
+    </section>
+
+    <section class="box" id="consoles" aria-labelledby="consoles-title">
+        <h2 id="consoles-title">SUPPORTED CONSOLES</h2>
+        <p class="center">Click a console to see which emulator to use, and whether it needs a BIOS file.</p>
+        <div class="legend" aria-hidden="true">
+            <span><span class="band none"></span>No BIOS needed</span>
+            <span><span class="band optional"></span>BIOS optional or recommended</span>
+            <span><span class="band required"></span>BIOS required</span>
         </div>
+        <div id="chart"></div>
+        <p class="note">
+            The launcher doesn't include or download BIOS files. Dump them from a console you own.
+            "RetroArch's system folder" is set under RetroArch's Settings › Directory › System/BIOS;
+            a portable RetroArch uses the <code>system</code> folder beside <code>retroarch.exe</code>.
+            Each entry says whether the exact file name matters.
+        </p>
+        <p class="note">Last updated December 2026</p>
     </section>
 
     <section class="box" id="emulators" aria-labelledby="emulators-title">
@@ -410,24 +520,6 @@ p { margin: 0; }
             <a class="hub-link" href="https://retroachievements.org/downloads" target="_blank" rel="noopener noreferrer">
                 <strong>RetroAchievements emulators</strong><span>RAP64, RAVBA, RASnes9x, RANes, RAMeka, RAQUASI88, RAppleWin</span></a>
         </div>
-    </section>
-
-    <section class="box" id="consoles" aria-labelledby="consoles-title">
-        <h2 id="consoles-title">SUPPORTED CONSOLES</h2>
-        <p class="center">Click a console to see which emulator to use, and whether it needs a BIOS file.</p>
-        <div class="legend" aria-hidden="true">
-            <span><span class="band none"></span>No BIOS needed</span>
-            <span><span class="band optional"></span>BIOS optional or recommended</span>
-            <span><span class="band required"></span>BIOS required</span>
-        </div>
-        <div id="chart"></div>
-        <p class="note">
-            The launcher doesn't include or download BIOS files. Dump them from a console you own.
-            "RetroArch's system folder" is set under RetroArch's Settings › Directory › System/BIOS;
-            a portable RetroArch uses the <code>system</code> folder beside <code>retroarch.exe</code>.
-            Each entry says whether the exact file name matters.
-        </p>
-        <p class="note">Last updated December 2026</p>
     </section>
 
 </main>
