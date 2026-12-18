@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026-11-22c">
+    <link rel="stylesheet" href="style.css?v=2026-12-18">
 </head>
 
 <body>
@@ -151,6 +151,7 @@
                 <div class="progress">
                     <div id="progressBar" class="progress-fill"></div>
                 </div>
+                <button type="button" id="rulesLink" class="rules-link" aria-haspopup="dialog">ⓘ How commands are recorded</button>
                 <div class="reader-steps reader-steps-center">
                     <button id="browseAllBtn" class="action-btn" type="button">BROWSE ALL BOOKS</button>
                     <a class="action-btn action-link" href="read.html">READ THE BIBLE</a>
@@ -226,7 +227,16 @@
         </main>
     </div>
 
-    <script src="script.js?v=2026-11-22c"></script>
+    <dialog id="rulesDialog" class="rules-dialog" aria-labelledby="rulesTitle">
+        <div class="rules-header">
+            <h2 id="rulesTitle">How commands are recorded</h2>
+            <button type="button" id="rulesClose" class="rules-close" aria-label="Close">✕</button>
+        </div>
+        <div id="rulesBody" class="rules-body">Loading…</div>
+    </dialog>
+
+    <script src="script.js?v=2026-12-18"></script>
+    <script src="rules.js?v=2026-12-18"></script>
 </body>
 
 </html>

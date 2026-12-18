@@ -603,6 +603,105 @@ body.filter-panel-open:not(.sidebar-collapsed) .content {
     color: #FFFFFF;
 }
 
+/* ---------- Rules (small link + overlay on the splash screen) ---------- */
+.rules-link {
+    align-self: center;
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #616161;
+    cursor: pointer;
+}
+
+.rules-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.rules-dialog {
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(80vh, 900px);
+    padding: 0;
+    border: 2px solid #000000;
+    background: #FFFFFF;
+    color: var(--text);
+    display: none;
+    flex-direction: column;
+}
+
+.rules-dialog[open] {
+    display: flex;
+}
+
+.rules-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.rules-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 12px 12px 24px;
+    background: var(--box-bg);
+    border-bottom: 2px solid #000000;
+}
+
+.rules-header h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+}
+
+.rules-close {
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.rules-close:hover {
+    background: #E0E0E0;
+}
+
+.rules-body {
+    overflow-y: auto;
+    padding: 16px 24px 28px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.rules-body h3 {
+    margin: 18px 0 4px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.rules-body p {
+    margin: 0 0 6px;
+}
+
+.rules-body ul {
+    margin: 0 0 6px;
+    padding-left: 22px;
+}
+
+.rules-body li {
+    margin-bottom: 4px;
+}
+
+.rules-body hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 20px 0 4px;
+}
+
 /* ---------- Reading mode (read.html) ---------- */
 /* Scrolls away with the page so it never covers the text */
 .reader-page #topButtons {

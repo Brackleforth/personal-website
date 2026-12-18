@@ -1,0 +1,87 @@
+BIBLE COMMANDS DATABASE - RULES
+
+Rule 1)
+I will make a command entry for every combination of actor, receiver and action verb. When one statement addresses several receivers (e.g. Noah and his sons), each receiver gets its own entry. I will infer any implied commands and do my best to accurately represent what is said.
+
+Rule 2)
+Generally, when a verb affects more than one object, it's one command. Exception: when the objects are distinct nations or people groups, each gets its own entry, with the group named in applicable_to (e.g. "Make nations of Abraham," Gen 17:6).
+
+Rule 3)
+I will include "Do what God says" when people do what God says. Generally, the command will be an implied one attributed to the author of the verse's book (recorded as "Author of Genesis," etc.).
+
+Rule 4)
+I will include all of God's direct and implied commands to any receiver: people, animals, plants and inanimate objects. Commands to plants and inanimate objects are included because God commanding them is supernatural.
+
+Rule 4a)
+When God says "I will..." (or "shall...") about a person, I record it as a direct command with God as the receiver (e.g. "Make Abraham exceedingly fruitful"), and the person's part as an implied command (e.g. "Be fruitful"). For promises of fruitfulness, each of the person's spouses gets the same implied command, including spouses married later (e.g. Keturah in Gen 17).
+
+Rule 5)
+Names:
+  - For some names, I will put a comma after the first name and a descriptor afterwards (e.g. Ham, son of Noah).
+  - Unnamed people are written "wife of X," "son of X," and so on, not "X's wife."
+  - I use the name a person had at the time of the event (Abram before Gen 17:5, Abraham after). For a relationship that begins later, I use the name at that time (Keturah, wife of Abraham).
+
+----------------------------------------
+
+Rule 6)
+I will not include God's implied command for living creatures to live. This is the most repeated command, technically speaking, but only explicitly mentioned in a couple places.
+
+Rule 6a)
+I will not include a direct or implied "Be born" or "Be created" from God or people's parents unless the creation or birth is supernatural: God creates the person directly (Adam, Eve), a virgin conceives (Jesus), or a woman the text calls barren conceives (Isaac, Esau, Jacob, Joseph, Benjamin, Samson, Samuel, John the Baptist, and Hannah's later children).
+
+Rule 6b)
+I will not include a direct or implied "Die" from God for nonspecific deaths. I regard death as a natural consequence of mortality; it's not usually a command from God for a person to die on the spot. When it is, the Bible says so. However I will include "Die" when the death is supernatural or when people kill each other during the events of the narration.
+
+Rule 7)
+I will include "Be named X" when the text says outright that someone names a person or place (e.g. "called his name Benammi," Gen 19:38), with the namer as giver. I will not include it when a name only appears without being given, such as A begat B or genealogy lists.
+
+Rule 8)
+I will not include an implied "Listen to me" or "Talk to me" or "Converse with me" when people talk to each other. While it would atomize the text more, I don't think it would offer much value.
+
+Rule 9)
+I will not include people's implied commands to inanimate objects (such as when they manipulate objects, choose to live at a location, or consume food), with the exception of "Be eaten" for the fruit of the tree of knowledge of good and evil, since that instance is supernatural. Everything else supernatural is God acting through a human, so the human's implied command (e.g. "Be parted" for the Red Sea from Moses's perspective) will be superseded by God's direct command (with God as the actor instead of the human) and the implied "Do what God says" will get added instead for the human. Exceptions: Jesus (rule 9d) and the Egyptian magicians (rule 9e).
+
+Rule 9a)
+I will not include implied commands relating to a person's intentions regarding their surroundings, such as thoughts akin to "I wish this would happen."
+
+Rule 9b)
+Only if a written-out prayer or supplication says so will I include people's general sense of wanting.
+
+Rule 9c)
+If they perform an action that causes something to happen that implies intent, or implies carrying out a duty that implies an intent, then I will include that. This includes things like founding a city.
+
+Rule 9d)
+Jesus is the giver of his own commands and the actor in his own miracles. I record his miracles as his direct commands (e.g. "Be still" to the wind), not as God acting through a human, and I don't add "Do what God says" for them.
+
+Rule 9e)
+The Egyptian magicians' works are supernatural but not from God (Exodus 8:19). I include their commands to inanimate objects, with the magicians as giver and tagged as people not to emulate.
+
+Rule 9f)
+The figure Saul consults through the medium of Endor (1 Samuel 28) is recorded as "figure resembling Samuel." It is the receiver of the medium's implied "Come up" and the giver of the prophecy in 1 Samuel 28:15-19. The notes on those entries say the text calls him Samuel and give the three readings: God sent Samuel himself, a deceiving spirit posed as Samuel, or the medium staged it. I skip God-receiver promise entries (rule 4a) for 28:19, since the speaker's identity is uncertain.
+
+Rule 10)
+I will not include people's direct or implied commands to plants/plant life, such as "Be planted" in Genesis 9:20. If the actor is a human and not God, only sentient creatures with intelligence comparable to a human baby or greater will be included. This includes birds such as ravens and doves, and mammals such as cattle and pigs.
+
+Rule 11)
+For instances of "Be conquered by way of war" I won't include the obvious "Do not conquer me" counterpart. It would just be a mirror image that offers no additional value. Same goes for an implied "Do not kill me" for every character in every verse humans exist in, as that's just inherent in self-preservation and not really part of the story unless it's said. But for armed conflict, when one side flees, the implied command is "Do not kill me." The pursuer does not have an implied command "Be pursued," because what they really want is for their enemy to "Die," not be pursued.
+
+Rule 12)
+Applicability is recorded in two fields:
+  - applicable_today is determined loosely. It means the command still applies today, or the effects of its completion are still evident today (e.g. descendants still exist).
+  - binding_today means the command is still to be followed today. It can only be true when applicable_today is true. Blank (null) means not yet reviewed.
+
+Rule 12a)
+Guidelines for binding_today:
+  - Commands to groups that include people today (humanity, husbands, wives) are binding when they're something a person can do.
+  - Outcomes, promises and statements of what will happen are not binding (e.g. "Be blessed when you bless Abram," "Return to dust").
+  - Permissions are not binding (e.g. "Use for food").
+  - Commands to an individual are binding when the individual serves as an example for future people (e.g. Cain's "Do not let sin rule over you," Sarah's "Do not lie").
+  - Commands set aside by the New Covenant or later teaching are not binding (e.g. animal sacrifice and altars; swearing oaths, per Matthew 5:34; "Be fruitful," per Paul in 1 Corinthians 7).
+  - Abrahamic covenant duties for Abraham's descendants are binding (e.g. circumcision, keeping the covenant).
+  - God's commands to animals under the Noahic covenant are binding for animals.
+
+Rule 13)
+I will tag a covenant only when the command is spoken as part of that covenant (e.g. Genesis 17 is Abrahamic, but the angel's promise to Hagar in Genesis 16:10 has no covenant).
+
+Rule 14)
+When the angel of the Lord speaks as God (e.g. "I will multiply thy seed"), I make one entry with the angel of the Lord as giver and a matching entry with God as giver (e.g. Gen 16:10 and 16:10a).
