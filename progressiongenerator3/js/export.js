@@ -48,26 +48,29 @@ function buildMidi(){
  const bytes=new Uint8Array([0x4D,0x54,0x68,0x64,0,0,0,6,0,multi?1:0,0,tracks.length,1,0xE0,...tracks.flat()]);
  const note=`${nn} notes${tuneIsEt()?"":", tuning: "+(TUNINGS.find(x=>x.id==TUNEID)||{name:"custom"}).name}${det?", detuned "+(det>0?"+":"")+det+" cents":""}${dn?", "+dn+" drum hits":""}${no?", "+no+(no==1?" ornament":" ornaments"):""} at ${BPM} BPM in ${st.num}/${st.den}${multi?", "+used.length+" tracks ("+used.map(i=>NAMES[i]).join(", ")+")":""}`;
  return {bytes,note}}
-/* Scala tuning files: the .scl lists the 11 notes above the tonic and the octave, the .kbm puts the tonic on its own key and A on its tuned frequency */
+/* Tuning files: the .scl lists the 11 notes above the tonic and the octave, the .kbm puts the tonic on its own key and A on its tuned frequency; the .tun is the same tuning in the AnaMark format */
 function tuningFiles(){
  if(tuneIsEt())return [];
  const nm=(TUNINGS.find(x=>x.id==TUNEID)||{name:"Custom"}).name,enc=t=>new TextEncoder().encode(t),f=v=>(Math.round(v*1e5)/1e5).toFixed(5);
  const scl=["! scale-grid.scl","Scale Grid: "+nm+" (starting note = tonic)",12,...TUNE.slice(1).map(v=>" "+f(v))," "+f(TOCT)].join("\n")+"\n";
  const refN=stretched()?60+st.tonic:69,f69=440*Math.pow(2,(refN-69)/12+(tuneAt(refN)+DET)/1200);
  const kbm=["! scale-grid.kbm","12","0","127",String(60+st.tonic),String(refN),f69.toFixed(6),"12",...Array.from({length:12},(_,i)=>i)].join("\n")+"\n";
- return [["scale-grid.scl",enc(scl)],["scale-grid.kbm",enc(kbm)]]}
+/* .tun (AnaMark, v1 layout: [Tuning] whole cents and [Exact Tuning] real cents, both measured from MIDI note 0 at 8.1757989156 Hz, so A = 440 Hz is note 69 at 6900 cents). It is the same tuning as the .scl + .kbm pair with the tonic and Detune already folded in, so it needs no keyboard map. */
+ const cn=n=>100*n+tuneAt(n)+DET,
+  tun=["; scale-grid.tun","; AnaMark tuning file written by Scale Grid. Tuning: "+nm+". Starting note = tonic, detune "+(DET>0?"+":"")+DET+" cents.","; Note n is in cents above 8.1757989156 Hz (MIDI note 0, A4 = 440 Hz). 12-tone equal temperament would be 100 x n.","","[Tuning]",...Array.from({length:128},(_,n)=>"note "+n+" = "+Math.round(cn(n))),"","[Exact Tuning]","BaseFreq = 8.1757989156437073","",...Array.from({length:128},(_,n)=>"note "+n+" = "+cn(n).toFixed(6))].join("\r\n")+"\r\n";
+ return [["scale-grid.scl",enc(scl)],["scale-grid.kbm",enc(kbm)],["scale-grid.tun",enc(tun)]]}
 async function exportMidi(){
  const r=buildMidi();if(!r)return;const {bytes,note}=r;const extra=tuningFiles();
  let dl=null;try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(_){}
  if(dl){
   try{await dl.save({filename:"scale-grid-midi.zip",data:extra.length?zipMany([["scale-grid.mid",bytes],...extra]):zipOne("scale-grid.mid",bytes)});
-   $("xmsg").textContent=`Saved scale-grid-midi.zip (${note}). Unzip it to get scale-grid.mid${extra.length?", scale-grid.scl and scale-grid.kbm (load these in an instrument that reads Scala tuning files)":""}.`}
+   $("xmsg").textContent=`Saved scale-grid-midi.zip (${note}). Unzip it to get scale-grid.mid${extra.length?", scale-grid.scl, scale-grid.kbm and scale-grid.tun (load the .scl with the .kbm, or the .tun alone, in an instrument that reads those tuning files)":""}.`}
   catch(e){$("xmsg").textContent=e&&e.code=="declined"?"Export cancelled.":"Export failed: "+((e&&e.message)||"unavailable here.")}
   return}
  const url=URL.createObjectURL(extra.length?new Blob([zipMany([["scale-grid.mid",bytes],...extra])],{type:"application/zip"}):new Blob([bytes],{type:"audio/midi"})),a=document.createElement("a");
  a.href=url;a.download=extra.length?"scale-grid-midi.zip":"scale-grid.mid";document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),4000);
- $("xmsg").textContent=extra.length?`Exported scale-grid-midi.zip with scale-grid.mid, scale-grid.scl and scale-grid.kbm (${note}).`:`Exported scale-grid.mid (${note}).`}
+ $("xmsg").textContent=extra.length?`Exported scale-grid-midi.zip with scale-grid.mid, scale-grid.scl, scale-grid.kbm and scale-grid.tun (${note}).`:`Exported scale-grid.mid (${note}).`}
 /* the page viewer only allows certain file types (not .mid), so it saves a stored (uncompressed) zip */
 const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function zipOne(fname,data){
