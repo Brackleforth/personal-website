@@ -1,7 +1,7 @@
 /* generate.js: Generators: structure and chords, melody, block, bass, harmony, ornament placement.
    Loaded in order with the other files in js/; they share one global scope, so the order in scale-grid.html matters. */
 /* randomizer */
-const R={mode:"melody",start:"r",log:[],meta:new Map(),bassHi:null,harm:new Set(),bass:"upscale"};let startSig="";
+const R={mode:"melody",start:"r",log:[],meta:new Map(),bassHi:null,harm:new Set(),bass:"active"};let startSig="";
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const wpick=ws=>{let t=ws.reduce((x,y)=>x+y,0),r=Math.random()*t;for(let i=0;i<ws.length;i++){r-=ws[i];if(r<0)return i}return ws.length-1};
 const nearest=(list,x)=>list.reduce((b,m)=>Math.abs(m-x)<Math.abs(b-x)?m:b,list[0]);
